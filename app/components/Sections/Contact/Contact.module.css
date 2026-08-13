@@ -1,0 +1,1796 @@
+/* =========================================================
+   CONTACT SECTION
+========================================================= */
+
+.contact {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 45% 45%,
+      rgba(255, 255, 255, 0.45),
+      transparent 45%
+    ),
+    #fbf2e7;
+
+  color: #321b10;
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.contact::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 20% 60%,
+      rgba(191, 126, 62, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 80% 35%,
+      rgba(191, 126, 62, 0.06),
+      transparent 30%
+    );
+
+  z-index: 0;
+}
+
+
+/* =========================================================
+   INNER LAYOUT
+========================================================= */
+
+.inner {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(1400px, calc(100% - 80px));
+
+  min-height: 850px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    550px;
+
+  column-gap: 45px;
+
+  align-items: start;
+}
+
+
+/* =========================================================
+   LEFT SIDE
+========================================================= */
+
+.left {
+  position: relative;
+
+  min-height: 850px;
+
+  padding-top: 95px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   EYEBROW
+========================================================= */
+
+.eyebrow {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-bottom: 6px;
+
+  color: #b66f32;
+
+  font-family: var(--font-playball);
+  
+  font-size: 33px;
+
+  line-height: 1.2;
+}
+
+.eyebrow p {
+  margin: 0;
+}
+
+.eyebrow span {
+  font-family: var(--font-playball);
+
+  font-size: 35px;
+
+  line-height: 1;
+
+  color: #b66f32;
+}
+
+
+.eyebrowSecond {
+  color: #b66f32;
+
+  font-family: var(--font-playball);
+
+  font-size: 30px;
+
+  line-height: 1.2;
+}
+
+.eyebrow,
+.eyebrowSecond,
+.heading,
+.headingUnderline,
+.intro {
+  position: relative;
+  left: -190px;
+}
+
+/* =========================================================
+   MAIN HEADING
+========================================================= */
+
+.heading {
+  position: relative;
+    
+  z-index: 5;
+
+  margin: 22px 0 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  line-height: 0.86;
+}
+
+.headingDark {
+  font-family: var(--font-playfair);
+
+  font-size: clamp(58px, 5.2vw, 78px);
+
+  font-weight: 900;
+
+  letter-spacing: -3px;
+
+  color: #321b10;
+
+}
+
+.headingScript {
+  display: block;
+
+  margin-top: 12px;
+
+  margin-left: 60px;
+
+  font-family: var(--font-playball);
+
+  font-size: clamp(68px, 5.5vw, 90px);
+
+  font-weight: 400;
+
+  line-height: 0.9;
+
+  white-space: nowrap;
+
+  color: #b66f32;
+}
+
+.headingHeart {
+  display: inline-block;
+
+  margin-left: 5px;
+
+  font-family: var(--font-playball);
+
+  font-size: 62px;
+
+  color: #b66f32;
+
+  transform: rotate(-7deg);
+}
+
+
+/* =========================================================
+   HEADING UNDERLINE
+========================================================= */
+
+.headingUnderline {
+  position: relative;
+
+  width: 190px;
+  height: 28px;
+
+  margin-top: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #a8662e;
+}
+
+.headingUnderline::before {
+  content: "⌣";
+
+  position: absolute;
+
+  left: 50%;
+  top: -5px;
+
+  font-family: serif;
+  font-size: 45px;
+
+  color: #a8662e;
+
+  transform: translateX(-50%) scaleX(3);
+}
+
+.headingUnderline::after {
+  content: "";
+}
+
+.headingUnderline span {
+  position: relative;
+
+  z-index: 2;
+
+  padding: 0 8px;
+
+  background: #fbf2e7;
+
+  font-size: 14px;
+
+  color: #a8662e;
+}
+
+
+/* =========================================================
+   INTRO TEXT
+========================================================= */
+
+.intro {
+  position: relative;
+
+  z-index: 5;
+
+  margin: 17px 0 0;
+
+  font-family: var(--font-playfair);
+
+  font-size: 18px;
+
+  font-weight: 500;
+
+  line-height: 1.65;
+
+  color: #3b261c;
+}
+
+
+/* =========================================================
+   LEFT FLOUR / BAKING IMAGE
+========================================================= */
+
+.flourImage {
+  position: absolute;
+
+  left: -245px;
+  bottom: -95px;
+
+  width: 740px;
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+.flourImage img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   MAIN COOKIE
+========================================================= */
+
+.cupcake {
+  position: absolute;
+
+  top: 115px;
+  right: -35px;
+
+  width: 390px;
+
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+.cupcake img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   CUSTOM ORDER NOTE
+========================================================= */
+
+/* =========================================
+   CUSTOM ORDER NOTE
+========================================= */
+
+.orderNote {
+  position: absolute;
+
+  right: -5px;
+  bottom: 45px;
+
+  width: 390px;
+  height: 300px;
+
+  z-index: 8;
+}
+
+
+/* =========================================
+   PAPER IMAGE
+========================================= */
+
+.orderNoteImage {
+  position: absolute !important;
+
+  inset: 0;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  object-fit: cover;
+
+  z-index: 0;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.orderNoteContent {
+  position: absolute;
+
+  /*
+    Move everything down so it doesn't
+    overlap the paperclip.
+  */
+  top: 72px;
+  left: 0;
+
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  z-index: 2;
+}
+
+
+/* =========================================
+   HEART BESIDE HEADING
+========================================= */
+
+.noteHeart {
+  position: absolute;
+
+  left: 76px;
+  top: 24px;
+
+  font-family: var(--font-playball);
+
+  font-size: 37px;
+
+  line-height: 1;
+
+  color: #bd702d;
+
+  transform: rotate(-8deg);
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.orderNote h3 {
+  margin: 0;
+
+  font-family: var(--font-playball);
+
+  font-size: 29px;
+
+  font-weight: 400;
+
+  line-height: 1.08;
+
+  letter-spacing: 0;
+
+  color: #321a0f;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.orderNote p {
+  margin: 20px 0 18px;
+
+  font-family: var(--font-poppins);
+
+  font-size: 12px;
+
+  font-weight: 400;
+
+  line-height: 1.75;
+
+  color: #43291b;
+}
+
+.orderNote p span {
+  font-family: var(--font-playball);
+
+  font-size: 18px;
+
+  color: #bd702d;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.orderButton {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: 190px;
+  height: 46px;
+
+  border-radius: 9px;
+
+  background: #bd702d;
+
+  color: #fffaf3;
+
+  text-decoration: none;
+
+  font-family: var(--font-poppins);
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.2px;
+
+  box-shadow:
+    0 3px 6px rgba(104, 58, 23, 0.12);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.orderButton:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 10px rgba(104, 58, 23, 0.18);
+}
+
+.orderButton svg {
+  width: 15px;
+  height: 15px;
+}
+
+
+/* =========================================
+   LITTLE GREEN DECORATION
+========================================= */
+
+.noteLeaf {
+  position: absolute;
+
+  right: 48px;
+  bottom: -45px;
+
+  width: 24px;
+  height: 12px;
+
+  font-size: 0;
+
+  transform: rotate(8deg);
+}
+
+.noteLeaf::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 6px;
+
+  width: 25px;
+  height: 2px;
+
+  background: #718052;
+
+  border-radius: 50%;
+}
+
+.noteLeaf::after {
+  content: "";
+
+  position: absolute;
+
+  right: 1px;
+  top: 0;
+
+  width: 10px;
+  height: 7px;
+
+  border-top: 2px solid #718052;
+
+  border-radius: 50%;
+
+  transform: rotate(-15deg);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .orderNote {
+    width: 350px;
+    height: 270px;
+  }
+
+  .orderNoteContent {
+    top: 64px;
+  }
+
+  .orderNote h3 {
+    font-size: 26px;
+  }
+
+  .noteHeart {
+    left: 65px;
+    top: 21px;
+    font-size: 33px;
+  }
+
+  .orderNote p {
+    margin: 16px 0 15px;
+    font-size: 11px;
+  }
+
+  .orderButton {
+    width: 175px;
+    height: 43px;
+  }
+}
+
+
+/* =========================================================
+   PAPER CLIP
+========================================================= */
+
+.paperClip {
+  position: absolute;
+
+  top: -20px;
+  left: 52px;
+
+  width: 16px;
+  height: 55px;
+
+  font-size: 0;
+
+  border: 2px solid #a96a32;
+
+  border-bottom: 0;
+
+  border-radius: 9px 9px 0 0;
+
+  transform: rotate(2deg);
+
+  opacity: 0.9;
+}
+
+.paperClip::after {
+  content: "";
+
+  position: absolute;
+
+  left: 4px;
+  top: 7px;
+
+  width: 8px;
+  height: 39px;
+
+  border: 1px solid #a96a32;
+
+  border-bottom: 0;
+
+  border-radius: 6px 6px 0 0;
+}
+
+
+/* =========================================================
+   LEFT HEART
+========================================================= */
+
+.noteHeart {
+  position: absolute;
+
+  left: 25px;
+  top: 70px;
+
+  font-family: var(--font-playball);
+
+  font-size: 39px;
+
+  color: #b66f32;
+
+  transform: rotate(-8deg);
+}
+
+
+/* =========================================================
+   NOTE HEADING
+========================================================= */
+
+.orderNote h3 {
+  position: relative;
+
+  margin: 0;
+
+  font-family: var(--font-playball);
+
+  font-size: 29px;
+
+  font-weight: 400;
+
+  line-height: 1.05;
+
+  color: #321b10;
+}
+
+
+/* =========================================================
+   NOTE BODY
+========================================================= */
+
+.orderNote p {
+  margin: 18px 0 20px;
+
+  font-family: var(--font-poppins);
+
+  font-size: 12px;
+
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  color: #3d281c;
+}
+
+.orderNote p span {
+  font-family: var(--font-playball);
+
+  font-size: 18px;
+
+  color: #b66f32;
+}
+
+
+/* =========================================================
+   ORDER BUTTON
+========================================================= */
+
+.orderButton {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: 190px;
+  height: 46px;
+
+  padding: 0 20px;
+
+  box-sizing: border-box;
+
+  border-radius: 9px;
+
+  text-decoration: none;
+
+  background: #b86d2d;
+
+  color: #fffaf3;
+
+  font-family: var(--font-poppins);
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.1px;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.orderButton:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 12px rgba(155, 91, 38, 0.22);
+}
+
+.orderButton svg {
+  width: 17px;
+  height: 17px;
+}
+
+
+/* =========================================================
+   LITTLE LEAF / FLOURISH
+========================================================= */
+
+.noteLeaf {
+  position: absolute;
+
+  right: 15px;
+  bottom: 17px;
+
+  font-size: 0;
+
+  width: 22px;
+  height: 9px;
+
+  border-top: 2px solid #728052;
+
+  transform: rotate(8deg);
+}
+
+.noteLeaf::before {
+  content: "";
+
+  position: absolute;
+
+  left: 3px;
+  top: -5px;
+
+  width: 12px;
+  height: 7px;
+
+  border-top: 2px solid #728052;
+
+  transform: rotate(25deg);
+}
+
+.noteLeaf::after {
+  content: "";
+
+  position: absolute;
+
+  right: -1px;
+  top: -2px;
+
+  width: 8px;
+  height: 5px;
+
+  border-top: 2px solid #728052;
+
+  transform: rotate(-20deg);
+}
+
+/* =========================================================
+   RIGHT SIDE
+========================================================= */
+
+.right {
+  position: relative;
+
+  width: 550px;
+
+  min-height: 850px;
+
+  padding-top: 85px;
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+}
+
+
+/* =========================================================
+   CHOOSE YOUR WAY BANNER
+========================================================= */
+
+.chooseHeading {
+  width: 490px;
+
+  margin: 0 auto 27px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.chooseBanner {
+  display: block;
+
+  width: 100%;
+
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   CONTACT PANEL
+========================================================= */
+
+.contactPanel {
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+}
+
+
+/* =========================================================
+   CONTACT OPTIONS
+========================================================= */
+
+.contactOptions {
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+
+/* =========================================================
+   CONTACT CARD
+========================================================= */
+
+.contactCard {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 132px;
+
+  padding: 19px 52px 19px 22px;
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  align-items: center;
+
+  background: rgba(255, 250, 242, 0.78);
+
+  border: 1px solid rgba(174, 117, 65, 0.14);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 5px 15px rgba(77, 43, 22, 0.07);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.contactCard:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(77, 43, 22, 0.10);
+}
+
+
+/* =========================================================
+   CONTACT ICON CIRCLE
+========================================================= */
+
+.cardIcon {
+  position: relative;
+
+  flex: 0 0 76px;
+
+  width: 76px;
+  height: 76px;
+
+  margin-right: 30px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #f3ddbf;
+
+  color: #352016;
+}
+
+.cardIcon > svg {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  stroke-width: 1.7;
+}
+
+
+/* WhatsApp */
+
+.cardIcon :global(svg) {
+  stroke-width: 1.7;
+}
+
+
+/* =========================================================
+   ICON HEART
+========================================================= */
+
+.iconHeart {
+  position: absolute;
+
+  right: -6px;
+
+  bottom: -4px;
+
+  width: 23px;
+  height: 23px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #b66f32;
+
+  font-family: var(--font-playball);
+
+  font-size: 23px;
+
+  line-height: 1;
+
+  background: #fbf2e7;
+
+  border-radius: 50%;
+}
+
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.cardContent {
+  min-width: 0;
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+}
+
+.cardContent h3 {
+  margin: 0 0 4px;
+
+  font-family: var(--font-poppins);
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  line-height: 1.15;
+
+  color: #321b10;
+}
+
+.cardValue {
+  margin: 0;
+
+  font-family: var(--font-poppins);
+
+  font-size: 14px;
+
+  font-weight: 400;
+
+  line-height: 1.45;
+
+  color: #39251c;
+}
+
+.cardDescription {
+  margin: 5px 0 0;
+
+  font-family: var(--font-poppins);
+
+  font-size: 16px;
+
+  font-weight: 400;
+
+  line-height: 1.15;
+
+  color: #b66f32;
+}
+
+
+/* =========================================================
+   CARD ARROW
+========================================================= */
+
+.cardArrow {
+  position: absolute;
+
+  right: 24px;
+
+  top: 50%;
+
+  width: 18px;
+  height: 18px;
+
+  color: #b66f32;
+
+  stroke-width: 1.7;
+
+  transform: translateY(-50%);
+}
+
+
+/* =========================================================
+   THANK YOU MESSAGE
+========================================================= */
+
+.thankYou {
+  position: relative;
+
+  z-index: 5;
+
+  width: 100%;
+
+  margin-top: 22px;
+
+  text-align: left;
+
+  font-family: var(--font-playball);
+
+  font-size: 25px;
+
+  line-height: 1.15;
+
+  color: #b66f32;
+}
+
+.thankYou span {
+  display: inline-block;
+  margin-top: 2px;
+
+  font-size: 25px;
+}
+
+
+/* =========================================================
+   RIGHT BOTTOM COOKIE / COFFEE IMAGE
+========================================================= */
+
+.coffeeImage {
+  position: absolute;
+
+  right: -155px;
+
+  bottom: -55px;
+
+  width: 380px;
+
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+.coffeeImage img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   DECORATIVE BRANCH
+========================================================= */
+
+.branch {
+  position: absolute;
+
+  right: 0px;
+  top: 100px;
+
+  width: 300px;
+  height: 550px;
+
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+.branchImage {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  display: block;
+}
+
+
+/* =========================================================
+   SPARKLES
+========================================================= */
+
+.sparkle {
+  position: absolute;
+
+  z-index: 1;
+
+  color: #b66f32;
+
+  font-family: var(--font-playball);
+
+  pointer-events: none;
+}
+
+.sparkleOne {
+  top: 170px;
+
+  left: 48%;
+
+  font-size: 25px;
+}
+
+.sparkleTwo {
+  top: 320px;
+
+  right: 28%;
+
+  font-size: 17px;
+}
+
+.sparkleThree {
+  bottom: 210px;
+
+  left: 46%;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   PROMISE BAR
+========================================================= */
+
+.promiseBar {
+  position: relative;
+
+  z-index: 20;
+
+  width: min(1180px, calc(100% - 80px));
+
+  min-height: 105px;
+
+  margin: 0 auto 25px;
+
+  padding: 17px 30px;
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 25px;
+
+  background: rgba(255, 247, 235, 0.88);
+
+  border: 1px solid rgba(173, 115, 64, 0.16);
+
+  border-radius: 55px;
+
+  box-shadow:
+    0 5px 15px rgba(74, 41, 21, 0.08);
+}
+
+
+/* =========================================================
+   PROMISE ITEM
+========================================================= */
+
+.promiseItem {
+  flex: 1;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.promiseItem > div:last-child {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.promiseItem strong {
+  font-family: var(--font-poppins);
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.25;
+
+  color: #321b10;
+}
+
+.promiseItem span {
+  font-family: var(--font-poppins);
+
+  font-size: 11px;
+
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  color: #4b3327;
+}
+
+
+/* =========================================================
+   PROMISE ICON
+========================================================= */
+
+.promiseIcon {
+  flex: 0 0 55px;
+
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #f3ddbf;
+
+  color: #a9662d;
+
+  font-size: 25px;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   PROMISE DIVIDER
+========================================================= */
+
+.promiseDivider {
+  width: 1px;
+
+  height: 55px;
+
+  flex-shrink: 0;
+
+  background: rgba(174, 117, 65, 0.25);
+}
+
+
+/* =========================================================
+   BOWL DECORATION
+========================================================= */
+
+.bowl {
+  flex: 0 0 auto;
+
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-family: var(--font-playball);
+
+  font-size: 27px;
+
+  color: #b66f32;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+  .inner {
+    width: calc(100% - 50px);
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      470px;
+
+    column-gap: 25px;
+  }
+
+  .right {
+    width: 470px;
+  }
+
+  .chooseHeading {
+    width: 350px;
+  }
+
+  .contactCard {
+    min-height: 118px;
+
+    padding-left: 18px;
+  }
+
+  .cardIcon {
+    flex-basis: 68px;
+
+    width: 68px;
+    height: 68px;
+
+    margin-right: 22px;
+  }
+
+  .cardIcon > svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cardContent h3 {
+    font-size: 18px;
+  }
+
+  .cardValue {
+    font-size: 13px;
+  }
+
+  .cardDescription {
+    font-size: 14px;
+  }
+
+  .headingDark {
+    font-size: 62px;
+  }
+
+  .headingScript {
+    font-size: 72px;
+  }
+
+  .cupcake {
+    right: -10px;
+
+    width: 360px;
+  }
+
+  .orderNote {
+    width: 320px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 850px) {
+  .contact {
+    min-height: auto;
+
+    overflow: hidden;
+  }
+
+  .inner {
+    width: calc(100% - 30px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 40px;
+
+    min-height: auto;
+  }
+
+  .left {
+    width: 100%;
+
+    min-height: 700px;
+
+    padding-top: 70px;
+  }
+
+  .right {
+    width: 100%;
+
+    min-height: auto;
+
+    padding-top: 0;
+  }
+
+  .chooseHeading {
+    width: min(390px, 90%);
+  }
+
+  .contactPanel {
+    width: min(550px, 100%);
+  }
+
+  .contactOptions {
+    width: 100%;
+  }
+
+  .contactCard {
+    min-height: 118px;
+  }
+
+  .flourImage {
+    left: -100px;
+
+    bottom: -20px;
+
+    width: 420px;
+  }
+
+  .cupcake {
+    top: 190px;
+
+    right: 0;
+
+    width: 320px;
+  }
+
+  .orderNote {
+    right: 10px;
+
+    bottom: 10px;
+
+    width: 310px;
+  }
+
+  .branch {
+    display: none;
+  }
+
+  .thankYou {
+    margin-bottom: 160px;
+  }
+
+  .coffeeImage {
+    right: -90px;
+
+    bottom: -90px;
+
+    width: 300px;
+  }
+
+  .promiseBar {
+    width: calc(100% - 30px);
+
+    border-radius: 30px;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+  }
+
+  .promiseItem {
+    flex: 0 0 calc(50% - 15px);
+  }
+
+  .promiseDivider {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .inner {
+    width: calc(100% - 24px);
+  }
+
+  .left {
+    min-height: 650px;
+
+    padding-top: 45px;
+  }
+
+  .eyebrow {
+    font-size: 18px;
+
+    gap: 7px;
+  }
+
+  .eyebrowSecond {
+    font-size: 18px;
+  }
+
+  .heading {
+    margin-top: 17px;
+  }
+
+  .headingDark {
+    font-size: 49px;
+
+    letter-spacing: -2px;
+  }
+
+  .headingScript {
+    margin-left: 30px;
+
+    font-size: 58px;
+  }
+
+  .headingHeart {
+    font-size: 45px;
+  }
+
+  .intro {
+    font-size: 15px;
+  }
+
+  .flourImage {
+    left: -110px;
+
+    width: 330px;
+  }
+
+  .cupcake {
+    top: 210px;
+
+    right: -45px;
+
+    width: 250px;
+  }
+
+  .orderNote {
+    right: 0;
+
+    bottom: 0;
+
+    width: 275px;
+
+    min-height: 220px;
+
+    padding: 38px 22px 22px;
+  }
+
+  .orderNote h3 {
+    font-size: 24px;
+  }
+
+  .orderNote p {
+    font-size: 10px;
+  }
+
+  .orderButton {
+    min-width: 160px;
+
+    height: 40px;
+
+    font-size: 12px;
+  }
+
+  .chooseHeading {
+    width: 330px;
+
+    max-width: 100%;
+
+    margin-bottom: 20px;
+  }
+
+  .contactCard {
+    min-height: 108px;
+
+    padding: 15px 43px 15px 15px;
+
+    border-radius: 15px;
+  }
+
+  .cardIcon {
+    flex-basis: 62px;
+
+    width: 62px;
+    height: 62px;
+
+    margin-right: 17px;
+  }
+
+  .cardIcon > svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .iconHeart {
+    right: -5px;
+
+    bottom: -4px;
+
+    font-size: 19px;
+  }
+
+  .cardContent h3 {
+    font-size: 17px;
+  }
+
+  .cardValue {
+    font-size: 12px;
+  }
+
+  .cardDescription {
+    margin-top: 4px;
+
+    font-size: 13px;
+  }
+
+  .cardArrow {
+    right: 16px;
+
+    width: 16px;
+    height: 16px;
+  }
+
+  .thankYou {
+    font-size: 21px;
+  }
+
+  .thankYou span {
+    font-size: 21px;
+  }
+
+  .coffeeImage {
+    right: -80px;
+
+    width: 250px;
+  }
+
+  .promiseBar {
+    width: calc(100% - 24px);
+
+    padding: 18px;
+
+    border-radius: 25px;
+  }
+
+  .promiseItem {
+    flex: 0 0 100%;
+  }
+
+  .promiseIcon {
+    flex-basis: 48px;
+
+    width: 48px;
+    height: 48px;
+  }
+
+  .promiseItem strong {
+    font-size: 13px;
+  }
+
+  .promiseItem span {
+    font-size: 10px;
+  }
+
+  .bowl {
+    display: none;
+  }
+}
