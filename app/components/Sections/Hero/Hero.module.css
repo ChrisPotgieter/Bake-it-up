@@ -286,7 +286,6 @@ margin-top:38px;
 
   color: var(--primary);
 
-  /* Warm paper */
   background:
     radial-gradient(
       circle at 35% 30%,
@@ -300,7 +299,6 @@ margin-top:38px;
     ),
     #f6e7d4;
 
-  /* Scalloped edge */
   border-radius: 50%;
 
   border: 2px solid rgba(207,141,77,.75);
@@ -329,9 +327,6 @@ margin-top:38px;
       #f6e7d4 59%
     );
 
-  /*
-   * Creates the little vintage "teeth"
-   */
   -webkit-mask:
     radial-gradient(
       circle,
@@ -470,8 +465,6 @@ margin-top:38px;
   z-index: 3;
 }
 
-
-/* Top */
 .ray1 {
   top: -13px;
   left: 50%;
@@ -481,8 +474,6 @@ margin-top:38px;
     rotate(-8deg);
 }
 
-
-/* Right */
 .ray2 {
   right: -14px;
   top: 38%;
@@ -490,8 +481,6 @@ margin-top:38px;
   transform: rotate(18deg);
 }
 
-
-/* Bottom */
 .ray3 {
   bottom: -13px;
   left: 47%;
@@ -499,8 +488,6 @@ margin-top:38px;
   transform: rotate(8deg);
 }
 
-
-/* Left */
 .ray4 {
   left: -14px;
   top: 57%;
@@ -743,11 +730,6 @@ pointer-events:none;
   overflow: visible;
 }
 
-
-/* =========================================================
-   BIG MIDDLE HEART
-   ========================================================= */
-
 .middleHeart {
   left: 4%;
   top: 31%;
@@ -759,11 +741,6 @@ pointer-events:none;
   animation: floatHeart 5s ease-in-out infinite;
 }
 
-
-/* =========================================================
-   TOP CURVED ARROW
-   ========================================================= */
-
 .topArrow {
   left: 4%;
   top: 8%;
@@ -772,11 +749,6 @@ pointer-events:none;
   transform: rotate(-8deg);
   animation: floatArrow 5s ease-in-out infinite;
 }
-
-
-/* =========================================================
-   DOTTED ARROW
-   ========================================================= */
 
 .dottedArrow {
   right: 0%;
@@ -790,11 +762,6 @@ pointer-events:none;
   animation: dottedFloat 5s ease-in-out infinite;
 }
 
-
-/* =========================================================
-   SMALL HEART
-   ========================================================= */
-
 .smallHeart {
   left: 19%;
   bottom: 17%;
@@ -804,11 +771,6 @@ pointer-events:none;
 
   transform: rotate(10deg);
 }
-
-
-/* =========================================================
-   SPARKLES
-   ========================================================= */
 
 .doodleSparkle {
   position: absolute;
@@ -847,11 +809,6 @@ pointer-events:none;
 
   animation: twinkle 3s ease-in-out infinite 1.4s;
 }
-
-
-/* =========================================================
-   TINY DOTS
-   ========================================================= */
 
 .doodleDot {
   position: absolute;
@@ -894,11 +851,6 @@ pointer-events:none;
   width: 4px;
   height: 4px;
 }
-
-
-/* =========================================================
-   DOODLE ANIMATION
-   ========================================================= */
 
 @keyframes dottedFloat {
   0% {
@@ -1088,6 +1040,8 @@ pointer-events:none;
 
     margin-top: -6px;
 
+    margin-left: 0; /* was 70px, kept the row off-center even with justify-content:center */
+
   }
 
   .headingScriptLarge {
@@ -1105,7 +1059,7 @@ pointer-events:none;
   }
 
 .description {
-  margin-top: 10px;
+  margin: 10px auto 0; /* was margin-top only — block needs auto margins to center */
   max-width: 420px;
   font-size: 20px;
   line-height: 1.75;
@@ -1116,6 +1070,7 @@ pointer-events:none;
 .actions {
   display: flex;
   align-items: center;
+  justify-content: center; /* was missing — buttons stayed left-aligned */
   gap: 18px;
   margin-top: 26px;
 }
@@ -1123,6 +1078,8 @@ pointer-events:none;
   .features {
 
     justify-content: center;
+
+    margin-top: 20px; /* was inheriting -130px from desktop, overlapping content once stacked */
 
   }
 
@@ -1149,95 +1106,377 @@ pointer-events:none;
   }
 
 }
-
 /* ========================================================= */
-/* MOBILE */
+/* MOBILE — REFERENCE LAYOUT */
 /* ========================================================= */
 
 @media (max-width: 768px) {
 
   .hero {
-
-    padding-top: 30px;
-
+    padding: 18px 0 0;
+    overflow: hidden;
   }
 
   .inner {
-
-    width: calc(100% - 40px);
-
+    width: calc(100% - 32px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
   }
 
+  /* ========================================================= */
+  /* COPY */
+  /* ========================================================= */
+
+  .copy {
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ========================================================= */
+  /* EYEBROW */
+  /* ========================================================= */
+
   .eyebrow {
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
 
-    font-size: 22px;
+  .eyebrowText {
+    font-size: 21px;
+    line-height: 1;
+    white-space: nowrap;
+  }
 
+  .lineIcon img {
+    width: 21px;
+    height: auto;
+  }
+
+  .lineIcon {
+    flex-shrink: 0;
+  }
+
+  /* Remove old mobile margin */
+  .eyebrow span {
+    margin-top: 0;
+    font-size: inherit;
+    font-weight: normal;
+  }
+
+  /* ========================================================= */
+  /* HEADING */
+  /* ========================================================= */
+
+  .heading {
+    width: 100%;
+    align-items: center;
+    line-height: .88;
   }
 
   .headingDark {
-
-    font-size: 64px;
-
+    font-size: clamp(48px, 14vw, 64px);
     letter-spacing: -3px;
+    line-height: .9;
+  }
 
+  .row {
+    width: 100%;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+    margin: 0;
   }
 
   .headingScript {
-
-    font-size: 72px;
-
+    font-size: clamp(53px, 15vw, 70px);
+    line-height: .55;
+    margin-left: 5px;
   }
 
   .headingScriptLarge {
-
-    font-size: 66px;
-
-    margin-top: -6px;
-
+    font-size: clamp(55px, 16vw, 72px);
+    line-height: .78;
+    margin-top: 2px;
+    margin-left: 0;
   }
+
+  /* ========================================================= */
+  /* UNDERLINE */
+  /* ========================================================= */
+
+  .headingUnderline {
+    width: 175px;
+    height: 22px;
+    margin: 5px auto 0;
+    background-size: contain;
+  }
+
+  /* ========================================================= */
+  /* DESCRIPTION */
+  /* ========================================================= */
 
   .description {
-
-    font-size: 17px;
-
-    line-height: 1.7;
-
+    width: 100%;
+    max-width: 350px;
+    margin: 13px auto 0;
+    font-size: 16px;
+    line-height: 1.45;
   }
+
+  .description br {
+    display: none;
+  }
+
+  /* ========================================================= */
+  /* BUTTONS */
+  /* ========================================================= */
 
   .actions {
-
+    width: 100%;
+    display: flex;
     flex-direction: column;
-
-    gap: 14px;
-
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 20px;
   }
+
+  .actions > * {
+    width: 100%;
+  }
+
+  /* ========================================================= */
+  /* FEATURES */
+  /* ========================================================= */
 
   .features {
-
-    gap: 20px;
-
+    width: calc(100% - 32px);
+    margin: 20px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    align-items: start;
+    justify-content: center;
   }
+
+  /* Keep feature items compact */
+  .features > * {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* ========================================================= */
+  /* COOKIE VISUAL */
+  /* ========================================================= */
+
+  .visual {
+    width: 100%;
+    height: auto;
+    min-height: 330px;
+    margin-top: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+  }
+
+  .cookies {
+    position: relative;
+    width: 125%;
+    max-width: none;
+    margin: 0 -12%;
+    z-index: 10;
+    animation: floatCookies 7s ease-in-out infinite;
+  }
+
+  .cookiesImage {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* ========================================================= */
+  /* SEAL */
+  /* ========================================================= */
 
   .seal {
-
-    width: 96px;
-
-    height: 96px;
-
-    font-size: 10px;
-
+    width: 92px;
+    height: 92px;
+    right: 3%;
+    bottom: 3%;
+    z-index: 25;
   }
 
-  .heart,
-  .arrow,
-  .sparkle1,
-  .sparkle2 {
-
-    display: none;
-
+  .sealInner {
+    width: 70px;
+    height: 70px;
+    gap: 3px;
+    font-size: 8px;
   }
 
+  .sealInner span:first-child {
+    font-size: 8px;
+  }
+
+  .sealInner span:last-child {
+    font-size: 7px;
+  }
+
+  .sealIcon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .sealRay {
+    transform-origin: center;
+  }
+
+  .ray1 {
+    top: -10px;
+  }
+
+  .ray2 {
+    right: -11px;
+  }
+
+  .ray3 {
+    bottom: -10px;
+  }
+
+  .ray4 {
+    left: -11px;
+  }
+
+  /* ========================================================= */
+  /* DOODLES — MOBILE */
+  /* ========================================================= */
+
+  .doodles {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 18;
+    pointer-events: none;
+  }
+
+  .middleHeart {
+    left: 3%;
+    top: 32%;
+    width: 38px;
+    height: 38px;
+  }
+
+  .topArrow {
+    left: 4%;
+    top: 4%;
+    width: 75px;
+    height: 60px;
+  }
+
+  .dottedArrow {
+    right: -2%;
+    top: 38%;
+    width: 85px;
+    height: 100px;
+  }
+
+  .smallHeart {
+    left: 12%;
+    bottom: 14%;
+    width: 28px;
+    height: 28px;
+  }
+
+  .doodleSparkle {
+    font-size: 15px;
+  }
+
+  .sparkleOne {
+    left: 13%;
+    top: 17%;
+  }
+
+  .sparkleTwo {
+    right: 14%;
+    top: 20%;
+  }
+
+  .sparkleThree {
+    right: 12%;
+    bottom: 18%;
+  }
+
+  .doodleDot {
+    width: 4px;
+    height: 4px;
+  }
+
+  .dotOne {
+    left: 22%;
+    top: 14%;
+  }
+
+  .dotTwo {
+    left: 32%;
+    top: 19%;
+  }
+
+  .dotThree {
+    right: 20%;
+    top: 15%;
+  }
+
+  .dotFour {
+    right: 5%;
+    bottom: 26%;
+  }
+
+  /* ========================================================= */
+  /* SOFT BACKGROUND BLOBS */
+  /* ========================================================= */
+
+  .visual::before {
+    width: 280px;
+    height: 280px;
+    right: -50px;
+    top: 30px;
+  }
+
+  .visual::after {
+    width: 220px;
+    height: 220px;
+    left: -70px;
+    bottom: 20px;
+  }
+
+  /* ========================================================= */
+  /* BOTTOM WAVE */
+  /* ========================================================= */
+
+  .bottomArea {
+    height: 95px;
+    margin-top: -35px;
+    background-size: auto 100%;
+    background-position: bottom center;
+  }
+
+  .leftDecoration {
+    width: 220px;
+    height: 220px;
+    left: -130px;
+    bottom: -80px;
+  }
 }
+
 
 /* ========================================================= */
 /* SMALL PHONES */
@@ -1245,28 +1484,186 @@ pointer-events:none;
 
 @media (max-width: 480px) {
 
+  .hero {
+    padding-top: 14px;
+  }
+
+  .inner {
+    width: calc(100% - 24px);
+  }
+
+  /* --------------------------------------------------------- */
+  /* EYEBROW */
+  /* --------------------------------------------------------- */
+
+  .eyebrow {
+    gap: 5px;
+    margin-bottom: 15px;
+  }
+
+  .eyebrowText {
+    font-size: 18px;
+  }
+
+  .lineIcon img {
+    width: 18px;
+  }
+
+  /* --------------------------------------------------------- */
+  /* HEADING */
+  /* --------------------------------------------------------- */
+
   .headingDark {
-
-    font-size: 52px;
-
+    font-size: 49px;
+    letter-spacing: -2.5px;
   }
 
   .headingScript {
-
-    font-size: 58px;
-
+    font-size: 56px;
   }
 
   .headingScriptLarge {
-
-    font-size: 54px;
-
+    font-size: 58px;
+    margin-top: 1px;
   }
+
+  .headingUnderline {
+    width: 155px;
+    height: 19px;
+    margin-top: 4px;
+  }
+
+  /* --------------------------------------------------------- */
+  /* DESCRIPTION */
+  /* --------------------------------------------------------- */
 
   .description {
-
-    font-size: 16px;
-
+    max-width: 310px;
+    font-size: 15px;
+    line-height: 1.45;
+    margin-top: 11px;
   }
 
+  /* --------------------------------------------------------- */
+  /* BUTTONS */
+  /* --------------------------------------------------------- */
+
+  .actions {
+    margin-top: 17px;
+    gap: 9px;
+  }
+
+  /* --------------------------------------------------------- */
+  /* FEATURES */
+  /* --------------------------------------------------------- */
+
+  .features {
+    width: calc(100% - 18px);
+    margin-top: 17px;
+    gap: 4px;
+  }
+
+  /* --------------------------------------------------------- */
+  /* COOKIES */
+  /* --------------------------------------------------------- */
+
+  .visual {
+    min-height: 285px;
+    margin-top: 0;
+  }
+
+  .cookies {
+    width: 135%;
+    margin-left: -17.5%;
+    margin-right: -17.5%;
+  }
+
+  /* --------------------------------------------------------- */
+  /* SEAL */
+  /* --------------------------------------------------------- */
+
+  .seal {
+    width: 82px;
+    height: 82px;
+    right: 1%;
+    bottom: 2%;
+  }
+
+  .sealInner {
+    width: 62px;
+    height: 62px;
+  }
+
+  .sealInner span:first-child {
+    font-size: 7px;
+  }
+
+  .sealInner span:last-child {
+    font-size: 6px;
+  }
+
+  .sealIcon {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* --------------------------------------------------------- */
+  /* DOODLES */
+  /* --------------------------------------------------------- */
+
+  .middleHeart {
+    left: 0;
+    top: 33%;
+    width: 30px;
+    height: 30px;
+  }
+
+  .topArrow {
+    left: 3%;
+    top: 3%;
+    width: 62px;
+    height: 50px;
+  }
+
+  .dottedArrow {
+    right: -4%;
+    top: 38%;
+    width: 70px;
+    height: 85px;
+  }
+
+  .smallHeart {
+    left: 10%;
+    bottom: 12%;
+    width: 23px;
+    height: 23px;
+  }
+
+  .doodleSparkle {
+    font-size: 12px;
+  }
+
+  .sparkleOne {
+    left: 11%;
+    top: 15%;
+  }
+
+  .sparkleTwo {
+    right: 13%;
+    top: 18%;
+  }
+
+  .sparkleThree {
+    right: 9%;
+    bottom: 17%;
+  }
+
+  /* --------------------------------------------------------- */
+  /* WAVE */
+  /* --------------------------------------------------------- */
+
+  .bottomArea {
+    height: 75px;
+    margin-top: -25px;
+  }
 }

@@ -4,10 +4,8 @@
 
 .contact {
   position: relative;
-
   width: 100%;
   min-height: 100vh;
-
   overflow: hidden;
 
   background:
@@ -21,17 +19,10 @@
   color: #321b10;
 }
 
-
-/* =========================================================
-   BACKGROUND
-========================================================= */
-
 .contact::before {
   content: "";
-
   position: absolute;
   inset: 0;
-
   pointer-events: none;
 
   background:
@@ -51,26 +42,20 @@
 
 
 /* =========================================================
-   INNER LAYOUT
+   MAIN LAYOUT
 ========================================================= */
 
 .inner {
   position: relative;
-
   z-index: 2;
 
   width: min(1400px, calc(100% - 80px));
-
   min-height: 850px;
 
   margin: 0 auto;
 
   display: grid;
-
-  grid-template-columns:
-    minmax(0, 1fr)
-    550px;
-
+  grid-template-columns: minmax(0, 1fr) 550px;
   column-gap: 45px;
 
   align-items: start;
@@ -78,19 +63,17 @@
 
 
 /* =========================================================
-   LEFT SIDE
+   LEFT
 ========================================================= */
 
 .left {
   position: relative;
-
   min-height: 850px;
 
   padding-top: 95px;
 
   display: flex;
   flex-direction: column;
-
   align-items: center;
 
   text-align: center;
@@ -103,10 +86,8 @@
 
 .eyebrow {
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   gap: 12px;
 
   margin-bottom: 6px;
@@ -114,9 +95,7 @@
   color: #b66f32;
 
   font-family: var(--font-playball);
-  
   font-size: 33px;
-
   line-height: 1.2;
 }
 
@@ -126,33 +105,35 @@
 
 .eyebrow span {
   font-family: var(--font-playball);
-
   font-size: 35px;
-
   line-height: 1;
-
   color: #b66f32;
 }
-
 
 .eyebrowSecond {
   color: #b66f32;
 
   font-family: var(--font-playball);
-
   font-size: 30px;
-
   line-height: 1.2;
 }
 
-.eyebrow,
-.eyebrowSecond,
-.heading,
-.headingUnderline,
-.intro {
-  position: relative;
-  left: -190px;
+
+/* =========================================================
+   DESKTOP HEADER OFFSET
+========================================================= */
+
+@media (min-width: 851px) {
+  .eyebrow,
+  .eyebrowSecond,
+  .heading,
+  .headingUnderline,
+  .intro {
+    position: relative;
+    left: -190px;
+  }
 }
+
 
 /* =========================================================
    MAIN HEADING
@@ -160,15 +141,12 @@
 
 .heading {
   position: relative;
-    
   z-index: 5;
 
   margin: 22px 0 0;
 
   display: flex;
-
   flex-direction: column;
-
   align-items: center;
 
   line-height: 0.86;
@@ -178,30 +156,25 @@
   font-family: var(--font-playfair);
 
   font-size: clamp(58px, 5.2vw, 78px);
-
   font-weight: 900;
 
   letter-spacing: -3px;
 
   color: #321b10;
-
 }
 
 .headingScript {
   display: block;
 
   margin-top: 12px;
-
   margin-left: 60px;
 
   font-family: var(--font-playball);
 
   font-size: clamp(68px, 5.5vw, 90px);
-
   font-weight: 400;
 
   line-height: 0.9;
-
   white-space: nowrap;
 
   color: #b66f32;
@@ -213,7 +186,6 @@
   margin-left: 5px;
 
   font-family: var(--font-playball);
-
   font-size: 62px;
 
   color: #b66f32;
@@ -223,7 +195,7 @@
 
 
 /* =========================================================
-   HEADING UNDERLINE
+   UNDERLINE
 ========================================================= */
 
 .headingUnderline {
@@ -257,13 +229,8 @@
   transform: translateX(-50%) scaleX(3);
 }
 
-.headingUnderline::after {
-  content: "";
-}
-
 .headingUnderline span {
   position: relative;
-
   z-index: 2;
 
   padding: 0 8px;
@@ -271,18 +238,16 @@
   background: #fbf2e7;
 
   font-size: 14px;
-
   color: #a8662e;
 }
 
 
 /* =========================================================
-   INTRO TEXT
+   INTRO
 ========================================================= */
 
 .intro {
   position: relative;
-
   z-index: 5;
 
   margin: 17px 0 0;
@@ -290,7 +255,6 @@
   font-family: var(--font-playfair);
 
   font-size: 18px;
-
   font-weight: 500;
 
   line-height: 1.65;
@@ -300,7 +264,7 @@
 
 
 /* =========================================================
-   LEFT FLOUR / BAKING IMAGE
+   FLOUR IMAGE
 ========================================================= */
 
 .flourImage {
@@ -312,7 +276,6 @@
   width: 740px;
 
   z-index: 1;
-
   pointer-events: none;
 }
 
@@ -327,7 +290,7 @@
 
 
 /* =========================================================
-   MAIN COOKIE
+   TOP COOKIE
 ========================================================= */
 
 .cupcake {
@@ -339,25 +302,269 @@
   width: 390px;
 
   z-index: 3;
-
   pointer-events: none;
 }
 
 .cupcake img {
   display: block;
+
   width: 100%;
   height: auto;
+
   object-fit: contain;
+}
+
+
+/* =========================================================
+   RIGHT SIDE
+========================================================= */
+
+.right {
+  position: relative;
+
+  width: 550px;
+  min-height: 850px;
+
+  padding-top: 85px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* =========================================================
+   CHOOSE YOUR WAY
+========================================================= */
+
+.chooseHeading {
+  width: 490px;
+
+  margin: 0 auto 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.chooseBanner {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   CONTACT PANEL
+========================================================= */
+
+.contactPanel {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* =========================================================
+   CONTACT OPTIONS
+========================================================= */
+
+.contactOptions {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+
+/* =========================================================
+   CONTACT CARD
+========================================================= */
+
+.contactCard {
+  position: relative;
+
+  width: 100%;
+  min-height: 132px;
+
+  padding: 19px 52px 19px 22px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  background: rgba(255, 250, 242, 0.78);
+
+  border: 1px solid rgba(174, 117, 65, 0.14);
+  border-radius: 18px;
+
+  box-shadow:
+    0 5px 15px rgba(77, 43, 22, 0.07);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.contactCard:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(77, 43, 22, 0.1);
+}
+
+
+/* =========================================================
+   CARD ICON
+========================================================= */
+
+.cardIcon {
+  position: relative;
+
+  flex: 0 0 76px;
+
+  width: 76px;
+  height: 76px;
+
+  margin-right: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #f3ddbf;
+  color: #352016;
+}
+
+.cardIcon > svg {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  stroke-width: 1.7;
+}
+
+
+/* =========================================================
+   ICON HEART
+========================================================= */
+
+.iconHeart {
+  position: absolute;
+
+  right: -6px;
+  bottom: -4px;
+
+  width: 23px;
+  height: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #b66f32;
+
+  font-family: var(--font-playball);
+  font-size: 23px;
+  line-height: 1;
+
+  background: #fbf2e7;
+  border-radius: 50%;
+}
+
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.cardContent {
+  min-width: 0;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cardContent h3 {
+  margin: 0 0 4px;
+
+  font-family: var(--font-poppins);
+
+  font-size: 20px;
+  font-weight: 700;
+
+  line-height: 1.15;
+
+  color: #321b10;
+}
+
+.cardValue {
+  margin: 0;
+
+  font-family: var(--font-poppins);
+
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.45;
+
+  color: #39251c;
+}
+
+.cardDescription {
+  margin: 5px 0 0;
+
+  font-family: var(--font-poppins);
+
+  font-size: 16px;
+  font-weight: 400;
+
+  line-height: 1.15;
+
+  color: #b66f32;
+}
+
+
+/* =========================================================
+   CARD ARROW
+========================================================= */
+
+.cardArrow {
+  position: absolute;
+
+  right: 24px;
+  top: 50%;
+
+  width: 18px;
+  height: 18px;
+
+  color: #b66f32;
+
+  stroke-width: 1.7;
+
+  transform: translateY(-50%);
 }
 
 
 /* =========================================================
    CUSTOM ORDER NOTE
 ========================================================= */
-
-/* =========================================
-   CUSTOM ORDER NOTE
-========================================= */
 
 .orderNote {
   position: absolute;
@@ -370,11 +577,6 @@
 
   z-index: 8;
 }
-
-
-/* =========================================
-   PAPER IMAGE
-========================================= */
 
 .orderNoteImage {
   position: absolute !important;
@@ -391,292 +593,24 @@
   pointer-events: none;
 }
 
-
-/* =========================================
-   CONTENT
-========================================= */
-
 .orderNoteContent {
   position: absolute;
 
-  /*
-    Move everything down so it doesn't
-    overlap the paperclip.
-  */
-  top: 72px;
-  left: 0;
+  inset: 0;
 
-  width: 100%;
+  padding: 72px 25px 20px;
+
+  box-sizing: border-box;
 
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
 
   text-align: center;
 
   z-index: 2;
 }
-
-
-/* =========================================
-   HEART BESIDE HEADING
-========================================= */
-
-.noteHeart {
-  position: absolute;
-
-  left: 76px;
-  top: 24px;
-
-  font-family: var(--font-playball);
-
-  font-size: 37px;
-
-  line-height: 1;
-
-  color: #bd702d;
-
-  transform: rotate(-8deg);
-}
-
-
-/* =========================================
-   HEADING
-========================================= */
-
-.orderNote h3 {
-  margin: 0;
-
-  font-family: var(--font-playball);
-
-  font-size: 29px;
-
-  font-weight: 400;
-
-  line-height: 1.08;
-
-  letter-spacing: 0;
-
-  color: #321a0f;
-}
-
-
-/* =========================================
-   DESCRIPTION
-========================================= */
-
-.orderNote p {
-  margin: 20px 0 18px;
-
-  font-family: var(--font-poppins);
-
-  font-size: 12px;
-
-  font-weight: 400;
-
-  line-height: 1.75;
-
-  color: #43291b;
-}
-
-.orderNote p span {
-  font-family: var(--font-playball);
-
-  font-size: 18px;
-
-  color: #bd702d;
-}
-
-
-/* =========================================
-   BUTTON
-========================================= */
-
-.orderButton {
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 8px;
-
-  width: 190px;
-  height: 46px;
-
-  border-radius: 9px;
-
-  background: #bd702d;
-
-  color: #fffaf3;
-
-  text-decoration: none;
-
-  font-family: var(--font-poppins);
-
-  font-size: 12px;
-
-  font-weight: 600;
-
-  letter-spacing: 0.2px;
-
-  box-shadow:
-    0 3px 6px rgba(104, 58, 23, 0.12);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.orderButton:hover {
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 5px 10px rgba(104, 58, 23, 0.18);
-}
-
-.orderButton svg {
-  width: 15px;
-  height: 15px;
-}
-
-
-/* =========================================
-   LITTLE GREEN DECORATION
-========================================= */
-
-.noteLeaf {
-  position: absolute;
-
-  right: 48px;
-  bottom: -45px;
-
-  width: 24px;
-  height: 12px;
-
-  font-size: 0;
-
-  transform: rotate(8deg);
-}
-
-.noteLeaf::before {
-  content: "";
-
-  position: absolute;
-
-  left: 0;
-  top: 6px;
-
-  width: 25px;
-  height: 2px;
-
-  background: #718052;
-
-  border-radius: 50%;
-}
-
-.noteLeaf::after {
-  content: "";
-
-  position: absolute;
-
-  right: 1px;
-  top: 0;
-
-  width: 10px;
-  height: 7px;
-
-  border-top: 2px solid #718052;
-
-  border-radius: 50%;
-
-  transform: rotate(-15deg);
-}
-
-
-/* =========================================
-   RESPONSIVE
-========================================= */
-
-@media (max-width: 1100px) {
-  .orderNote {
-    width: 350px;
-    height: 270px;
-  }
-
-  .orderNoteContent {
-    top: 64px;
-  }
-
-  .orderNote h3 {
-    font-size: 26px;
-  }
-
-  .noteHeart {
-    left: 65px;
-    top: 21px;
-    font-size: 33px;
-  }
-
-  .orderNote p {
-    margin: 16px 0 15px;
-    font-size: 11px;
-  }
-
-  .orderButton {
-    width: 175px;
-    height: 43px;
-  }
-}
-
-
-/* =========================================================
-   PAPER CLIP
-========================================================= */
-
-.paperClip {
-  position: absolute;
-
-  top: -20px;
-  left: 52px;
-
-  width: 16px;
-  height: 55px;
-
-  font-size: 0;
-
-  border: 2px solid #a96a32;
-
-  border-bottom: 0;
-
-  border-radius: 9px 9px 0 0;
-
-  transform: rotate(2deg);
-
-  opacity: 0.9;
-}
-
-.paperClip::after {
-  content: "";
-
-  position: absolute;
-
-  left: 4px;
-  top: 7px;
-
-  width: 8px;
-  height: 39px;
-
-  border: 1px solid #a96a32;
-
-  border-bottom: 0;
-
-  border-radius: 6px 6px 0 0;
-}
-
-
-/* =========================================================
-   LEFT HEART
-========================================================= */
 
 .noteHeart {
   position: absolute;
@@ -693,20 +627,12 @@
   transform: rotate(-8deg);
 }
 
-
-/* =========================================================
-   NOTE HEADING
-========================================================= */
-
 .orderNote h3 {
-  position: relative;
-
   margin: 0;
 
   font-family: var(--font-playball);
 
   font-size: 29px;
-
   font-weight: 400;
 
   line-height: 1.05;
@@ -714,18 +640,12 @@
   color: #321b10;
 }
 
-
-/* =========================================================
-   NOTE BODY
-========================================================= */
-
 .orderNote p {
   margin: 18px 0 20px;
 
   font-family: var(--font-poppins);
 
   font-size: 12px;
-
   font-weight: 400;
 
   line-height: 1.7;
@@ -740,11 +660,6 @@
 
   color: #b66f32;
 }
-
-
-/* =========================================================
-   ORDER BUTTON
-========================================================= */
 
 .orderButton {
   display: inline-flex;
@@ -766,13 +681,11 @@
   text-decoration: none;
 
   background: #b86d2d;
-
   color: #fffaf3;
 
   font-family: var(--font-poppins);
 
   font-size: 13px;
-
   font-weight: 600;
 
   letter-spacing: 0.1px;
@@ -794,21 +707,16 @@
   height: 17px;
 }
 
-
-/* =========================================================
-   LITTLE LEAF / FLOURISH
-========================================================= */
-
 .noteLeaf {
   position: absolute;
 
   right: 15px;
   bottom: 17px;
 
-  font-size: 0;
-
   width: 22px;
   height: 9px;
+
+  font-size: 0;
 
   border-top: 2px solid #728052;
 
@@ -847,287 +755,9 @@
   transform: rotate(-20deg);
 }
 
-/* =========================================================
-   RIGHT SIDE
-========================================================= */
-
-.right {
-  position: relative;
-
-  width: 550px;
-
-  min-height: 850px;
-
-  padding-top: 85px;
-
-  box-sizing: border-box;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-}
-
 
 /* =========================================================
-   CHOOSE YOUR WAY BANNER
-========================================================= */
-
-.chooseHeading {
-  width: 490px;
-
-  margin: 0 auto 27px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-}
-
-.chooseBanner {
-  display: block;
-
-  width: 100%;
-
-  height: auto;
-
-  object-fit: contain;
-}
-
-
-/* =========================================================
-   CONTACT PANEL
-========================================================= */
-
-.contactPanel {
-  width: 100%;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-}
-
-
-/* =========================================================
-   CONTACT OPTIONS
-========================================================= */
-
-.contactOptions {
-  width: 100%;
-
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 12px;
-}
-
-
-/* =========================================================
-   CONTACT CARD
-========================================================= */
-
-.contactCard {
-  position: relative;
-
-  width: 100%;
-
-  min-height: 132px;
-
-  padding: 19px 52px 19px 22px;
-
-  box-sizing: border-box;
-
-  display: flex;
-
-  align-items: center;
-
-  background: rgba(255, 250, 242, 0.78);
-
-  border: 1px solid rgba(174, 117, 65, 0.14);
-
-  border-radius: 18px;
-
-  box-shadow:
-    0 5px 15px rgba(77, 43, 22, 0.07);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.contactCard:hover {
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 8px 20px rgba(77, 43, 22, 0.10);
-}
-
-
-/* =========================================================
-   CONTACT ICON CIRCLE
-========================================================= */
-
-.cardIcon {
-  position: relative;
-
-  flex: 0 0 76px;
-
-  width: 76px;
-  height: 76px;
-
-  margin-right: 30px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 50%;
-
-  background: #f3ddbf;
-
-  color: #352016;
-}
-
-.cardIcon > svg {
-  width: 36px;
-  height: 36px;
-
-  flex-shrink: 0;
-
-  stroke-width: 1.7;
-}
-
-
-/* WhatsApp */
-
-.cardIcon :global(svg) {
-  stroke-width: 1.7;
-}
-
-
-/* =========================================================
-   ICON HEART
-========================================================= */
-
-.iconHeart {
-  position: absolute;
-
-  right: -6px;
-
-  bottom: -4px;
-
-  width: 23px;
-  height: 23px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  color: #b66f32;
-
-  font-family: var(--font-playball);
-
-  font-size: 23px;
-
-  line-height: 1;
-
-  background: #fbf2e7;
-
-  border-radius: 50%;
-}
-
-
-/* =========================================================
-   CARD CONTENT
-========================================================= */
-
-.cardContent {
-  min-width: 0;
-
-  flex: 1;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: flex-start;
-}
-
-.cardContent h3 {
-  margin: 0 0 4px;
-
-  font-family: var(--font-poppins);
-
-  font-size: 20px;
-
-  font-weight: 700;
-
-  line-height: 1.15;
-
-  color: #321b10;
-}
-
-.cardValue {
-  margin: 0;
-
-  font-family: var(--font-poppins);
-
-  font-size: 14px;
-
-  font-weight: 400;
-
-  line-height: 1.45;
-
-  color: #39251c;
-}
-
-.cardDescription {
-  margin: 5px 0 0;
-
-  font-family: var(--font-poppins);
-
-  font-size: 16px;
-
-  font-weight: 400;
-
-  line-height: 1.15;
-
-  color: #b66f32;
-}
-
-
-/* =========================================================
-   CARD ARROW
-========================================================= */
-
-.cardArrow {
-  position: absolute;
-
-  right: 24px;
-
-  top: 50%;
-
-  width: 18px;
-  height: 18px;
-
-  color: #b66f32;
-
-  stroke-width: 1.7;
-
-  transform: translateY(-50%);
-}
-
-
-/* =========================================================
-   THANK YOU MESSAGE
+   THANK YOU
 ========================================================= */
 
 .thankYou {
@@ -1152,6 +782,7 @@
 
 .thankYou span {
   display: inline-block;
+
   margin-top: 2px;
 
   font-size: 25px;
@@ -1159,14 +790,13 @@
 
 
 /* =========================================================
-   RIGHT BOTTOM COOKIE / COFFEE IMAGE
+   BOTTOM COOKIES
 ========================================================= */
 
 .coffeeImage {
   position: absolute;
 
   right: -155px;
-
   bottom: -55px;
 
   width: 380px;
@@ -1187,13 +817,13 @@
 
 
 /* =========================================================
-   DECORATIVE BRANCH
+   BRANCH
 ========================================================= */
 
 .branch {
   position: absolute;
 
-  right: 0px;
+  right: 0;
   top: 100px;
 
   width: 300px;
@@ -1232,7 +862,6 @@
 
 .sparkleOne {
   top: 170px;
-
   left: 48%;
 
   font-size: 25px;
@@ -1240,7 +869,6 @@
 
 .sparkleTwo {
   top: 320px;
-
   right: 28%;
 
   font-size: 17px;
@@ -1248,162 +876,9 @@
 
 .sparkleThree {
   bottom: 210px;
-
   left: 46%;
 
   font-size: 14px;
-}
-
-
-/* =========================================================
-   PROMISE BAR
-========================================================= */
-
-.promiseBar {
-  position: relative;
-
-  z-index: 20;
-
-  width: min(1180px, calc(100% - 80px));
-
-  min-height: 105px;
-
-  margin: 0 auto 25px;
-
-  padding: 17px 30px;
-
-  box-sizing: border-box;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  gap: 25px;
-
-  background: rgba(255, 247, 235, 0.88);
-
-  border: 1px solid rgba(173, 115, 64, 0.16);
-
-  border-radius: 55px;
-
-  box-shadow:
-    0 5px 15px rgba(74, 41, 21, 0.08);
-}
-
-
-/* =========================================================
-   PROMISE ITEM
-========================================================= */
-
-.promiseItem {
-  flex: 1;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 14px;
-
-  min-width: 0;
-}
-
-.promiseItem > div:last-child {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 4px;
-}
-
-.promiseItem strong {
-  font-family: var(--font-poppins);
-
-  font-size: 14px;
-
-  font-weight: 600;
-
-  line-height: 1.25;
-
-  color: #321b10;
-}
-
-.promiseItem span {
-  font-family: var(--font-poppins);
-
-  font-size: 11px;
-
-  font-weight: 400;
-
-  line-height: 1.4;
-
-  color: #4b3327;
-}
-
-
-/* =========================================================
-   PROMISE ICON
-========================================================= */
-
-.promiseIcon {
-  flex: 0 0 55px;
-
-  width: 55px;
-  height: 55px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 50%;
-
-  background: #f3ddbf;
-
-  color: #a9662d;
-
-  font-size: 25px;
-
-  line-height: 1;
-}
-
-
-/* =========================================================
-   PROMISE DIVIDER
-========================================================= */
-
-.promiseDivider {
-  width: 1px;
-
-  height: 55px;
-
-  flex-shrink: 0;
-
-  background: rgba(174, 117, 65, 0.25);
-}
-
-
-/* =========================================================
-   BOWL DECORATION
-========================================================= */
-
-.bowl {
-  flex: 0 0 auto;
-
-  width: 55px;
-  height: 55px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  font-family: var(--font-playball);
-
-  font-size: 27px;
-
-  color: #b66f32;
 }
 
 
@@ -1432,7 +907,6 @@
 
   .contactCard {
     min-height: 118px;
-
     padding-left: 18px;
   }
 
@@ -1472,7 +946,6 @@
 
   .cupcake {
     right: -10px;
-
     width: 360px;
   }
 
@@ -1481,316 +954,935 @@
   }
 }
 
-
 /* =========================================================
-   MOBILE
+   MOBILE / SINGLE PAGE CONTACT COMPOSITION
 ========================================================= */
 
 @media (max-width: 850px) {
-  .contact {
-    min-height: auto;
 
+  .contact {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
     overflow: hidden;
   }
 
   .inner {
-    width: calc(100% - 30px);
+    position: relative;
+    width: min(100%, 735px);
+    min-height: 1020px;
+    margin: 0 auto;
+
+    display: block !important;
+  }
+
+  /* =======================================================
+     FLATTEN LEFT / RIGHT
+  ======================================================= */
+
+  .left,
+  .right {
+    display: contents !important;
+  }
+
+  /* =======================================================
+     HEADER
+  ======================================================= */
+
+  .eyebrow {
+    position: absolute !important;
+
+    top: 24px;
+    left: 7% !important;
+
+    width: 48%;
+
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    z-index: 10;
+
+    font-size: clamp(17px, 3vw, 25px);
+    line-height: 1.1;
+  }
+
+  .eyebrow p {
+    margin: 0;
+
+    font-family: var(--font-playball);
+    font-size: inherit;
+    line-height: 1.1;
+  }
+
+  .eyebrow span {
+    font-size: inherit;
+  }
+
+
+  .eyebrowSecond {
+    position: absolute !important;
+
+    top: 53px;
+    left: 8% !important;
+
+    width: 45%;
+
+    margin: 0;
+
+    text-align: center;
+
+    font-size: clamp(16px, 2.8vw, 23px);
+    line-height: 1.1;
+
+    z-index: 10;
+  }
+
+
+  /* =======================================================
+     MAIN HEADING
+  ======================================================= */
+
+  .heading {
+    position: absolute !important;
+
+    top: 87px;
+    left: 7% !important;
+
+    width: 48%;
+
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    line-height: .85;
+
+    z-index: 10;
+  }
+
+  .headingDark {
+    font-size: clamp(48px, 7vw, 72px) !important;
+
+    letter-spacing: -3px;
+
+    line-height: .85;
+  }
+
+  .headingScript {
+    margin: 7px 0 0 !important;
+
+    font-size: clamp(58px, 8vw, 82px) !important;
+
+    line-height: .82;
+
+    white-space: nowrap;
+  }
+
+  .headingHeart {
+    margin-left: 3px;
+
+    font-size: .5em !important;
+  }
+
+
+  /* =======================================================
+     UNDERLINE
+  ======================================================= */
+
+  .headingUnderline {
+    position: absolute !important;
+
+    top: 181px;
+    left: 19% !important;
+
+    width: 180px;
+    height: 24px;
+
+    margin: 0;
+
+    z-index: 10;
+  }
+
+  .headingUnderline::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 50%;
+
+    width: 100%;
+    height: 2px;
+
+    background: #b66f32;
+
+    transform: translateY(-50%);
+  }
+
+  .headingUnderline span {
+    padding: 0 8px;
+
+    background: #fbf2e7;
+
+    font-size: 11px;
+  }
+
+
+  /* =======================================================
+     INTRO
+  ======================================================= */
+
+  .intro {
+    position: absolute !important;
+
+    top: 211px;
+    left: 8% !important;
+
+    width: 46%;
+    max-width: none;
+
+    margin: 0 !important;
+
+    text-align: center;
+
+    font-size: clamp(11px, 1.8vw, 15px) !important;
+
+    line-height: 1.4;
+
+    z-index: 10;
+  }
+
+
+  /* =======================================================
+     TOP COOKIE
+  ======================================================= */
+
+  .cupcake {
+    position: absolute !important;
+
+    top: 8px !important;
+    right: 7% !important;
+
+    left: auto !important;
+    bottom: auto !important;
+
+    width: 35% !important;
+    height: auto !important;
+
+    margin: 0 !important;
+
+    z-index: 8;
+  }
+
+  .cupcake img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+  }
+
+
+  /* =======================================================
+     CHOOSE YOUR WAY
+  ======================================================= */
+
+  .contactPanel {
+    display: contents !important;
+  }
+
+  .chooseHeading {
+    position: absolute !important;
+
+    top: 262px;
+    left: 50% !important;
+
+    width: 47% !important;
+    max-width: 390px;
+
+    margin: 0 !important;
+
+    transform: translateX(-50%);
+
+    z-index: 10;
+  }
+
+  .chooseBanner {
+    display: block;
+
+    width: 100% !important;
+    height: auto;
+
+    object-fit: contain;
+  }
+
+
+  /* =======================================================
+     CONTACT CARDS
+  ======================================================= */
+
+  .contactOptions {
+    position: absolute;
+
+    top: 311px;
+    left: 50%;
+
+    width: 92% !important;
+
+    margin: 0;
 
     display: flex;
 
     flex-direction: column;
 
-    align-items: center;
+    gap: 7px;
 
-    gap: 40px;
+    transform: translateX(-50%);
 
-    min-height: auto;
-  }
-
-  .left {
-    width: 100%;
-
-    min-height: 700px;
-
-    padding-top: 70px;
-  }
-
-  .right {
-    width: 100%;
-
-    min-height: auto;
-
-    padding-top: 0;
-  }
-
-  .chooseHeading {
-    width: min(390px, 90%);
-  }
-
-  .contactPanel {
-    width: min(550px, 100%);
-  }
-
-  .contactOptions {
-    width: 100%;
+    z-index: 10;
   }
 
   .contactCard {
-    min-height: 118px;
+    width: 100% !important;
+    min-height: 79px !important;
+
+    padding: 8px 20px 8px 14px !important;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    border-radius: 14px;
+
+    background: rgba(255, 250, 242, .86);
+
+    box-shadow:
+      0 4px 13px rgba(77, 43, 22, .08);
   }
+
+
+  /* =======================================================
+     CARD ICON
+  ======================================================= */
+
+  .cardIcon {
+    flex: 0 0 58px;
+
+    width: 58px !important;
+    height: 58px !important;
+
+    margin: 0 !important;
+
+    border-radius: 50%;
+
+    background: #f3ddbf;
+  }
+
+  .cardIcon > svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .iconHeart {
+    left: -6px !important;
+    right: auto !important;
+
+    bottom: -4px;
+
+    width: 19px;
+    height: 19px;
+
+    font-size: 17px !important;
+  }
+
+
+  /* =======================================================
+     CARD CONTENT
+  ======================================================= */
+
+  .cardContent {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .cardContent h3 {
+    margin: 0 0 2px;
+
+    font-size: clamp(13px, 2vw, 17px) !important;
+    line-height: 1.1;
+  }
+
+  .cardValue {
+    margin: 0;
+
+    font-size: clamp(9px, 1.5vw, 13px) !important;
+    line-height: 1.25;
+  }
+
+  .cardDescription {
+    margin: 2px 0 0 !important;
+
+    font-size: clamp(8px, 1.4vw, 12px) !important;
+    line-height: 1.2;
+  }
+
+
+  /* =======================================================
+     ARROW
+  ======================================================= */
+
+  .cardArrow {
+    position: static !important;
+
+    flex: 0 0 auto;
+
+    width: 15px !important;
+    height: 15px !important;
+
+    margin-right: 3px;
+
+    transform: none !important;
+  }
+
+
+  /* =======================================================
+     FLOUR / BAKING IMAGE
+     
+     IMPORTANT:
+     This was previously display:none.
+     It is part of the reference composition.
+  ======================================================= */
 
   .flourImage {
-    left: -100px;
+    display: block !important;
 
-    bottom: -20px;
+    position: absolute;
 
-    width: 420px;
+    left: -2%;
+    bottom: 0;
+
+    width: 48%;
+
+    z-index: 4;
+
+    pointer-events: none;
   }
 
-  .cupcake {
-    top: 190px;
+  .flourImage img {
+    display: block;
 
-    right: 0;
+    width: 100%;
+    height: auto;
 
-    width: 320px;
+    object-fit: contain;
   }
+
+
+  /* =======================================================
+     CUSTOM ORDER NOTE
+  ======================================================= */
 
   .orderNote {
-    right: 10px;
+    position: absolute !important;
 
-    bottom: 10px;
+    top: 658px;
+    left: 50% !important;
 
-    width: 310px;
+    right: auto !important;
+    bottom: auto !important;
+
+    width: 47% !important;
+    max-width: 390px;
+
+    height: 160px;
+
+    margin: 0 !important;
+
+    transform: translateX(-50%);
+
+    z-index: 8;
   }
 
-  .branch {
-    display: none;
+  .orderNoteImage {
+    position: absolute !important;
+
+    inset: 0;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: fill;
   }
+
+  .orderNoteContent {
+    position: absolute;
+
+    inset: 0;
+
+    padding: 18px 15px 10px;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+  }
+
+  .orderNote h3 {
+    margin: 0 0 7px;
+
+    font-size: clamp(17px, 2.8vw, 25px) !important;
+    line-height: 1;
+  }
+
+  .orderNote p {
+    margin: 0 0 9px;
+
+    font-size: clamp(8px, 1.4vw, 11px) !important;
+
+    line-height: 1.35;
+  }
+
+  .orderButton {
+    width: 190px;
+
+    height: 45px;
+
+    padding: 0 14px;
+
+    gap: 6px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+  }
+
+  .orderButton svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .noteHeart {
+    left: 6%;
+    top: 38px;
+
+    font-size: 27px;
+  }
+
+  .noteLeaf {
+    right: 6%;
+    bottom: 13px;
+  }
+
+
+  /* =======================================================
+     THANK YOU
+  ======================================================= */
 
   .thankYou {
-    margin-bottom: 160px;
+    position: absolute !important;
+
+    top: 830px;
+    left: 50% !important;
+
+    width: 45%;
+
+    margin: 0 !important;
+
+    transform: translateX(-50%);
+
+    text-align: center;
+
+    font-size: clamp(16px, 2.5vw, 23px) !important;
+
+    line-height: 1.1;
+
+    z-index: 7;
   }
+
+  .thankYou span {
+    margin-top: 2px;
+
+    font-size: inherit !important;
+  }
+
+
+  /* =======================================================
+     BOTTOM RED VELVET COOKIES
+  ======================================================= */
 
   .coffeeImage {
-    right: -90px;
+    position: absolute !important;
 
-    bottom: -90px;
+    right: -2%;
+    bottom: 0;
 
-    width: 300px;
+    left: auto !important;
+    top: auto !important;
+
+    width: 38% !important;
+    height: auto;
+
+    margin: 0 !important;
+
+    display: block;
+
+    z-index: 6;
+
+    pointer-events: none;
   }
 
-  .promiseBar {
-    width: calc(100% - 30px);
+  .coffeeImage img {
+    display: block;
 
-    border-radius: 30px;
+    width: 100% !important;
+    height: auto;
 
-    flex-wrap: wrap;
+    margin: 0;
 
-    justify-content: center;
+    object-fit: contain;
   }
 
-  .promiseItem {
-    flex: 0 0 calc(50% - 15px);
+
+  /* =======================================================
+     BRANCH
+  ======================================================= */
+
+  .branch {
+    display: none !important;
   }
 
-  .promiseDivider {
-    display: none;
+
+  /* =======================================================
+     SPARKLES
+  ======================================================= */
+
+  .sparkleOne {
+    top: 210px;
+    left: 3%;
+
+    font-size: 13px;
+  }
+
+  .sparkleTwo {
+    top: 350px;
+    right: 4%;
+
+    font-size: 12px;
+  }
+
+  .sparkleThree {
+    bottom: 170px;
+    left: 5%;
+
+    font-size: 13px;
   }
 }
 
 
 /* =========================================================
-   SMALL MOBILE
+   SMALL PHONES
+   Scale the composition rather than changing its structure
 ========================================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 500px) {
+
   .inner {
-    width: calc(100% - 24px);
-  }
-
-  .left {
-    min-height: 650px;
-
-    padding-top: 45px;
+    min-height: 760px;
   }
 
   .eyebrow {
-    font-size: 18px;
+    top: 18px;
 
-    gap: 7px;
+    width: 57%;
+    left: 2% !important;
+
+    gap: 5px;
+  }
+
+  .eyebrow p {
+    font-size: 13px;
+  }
+
+  .eyebrow span {
+    font-size: 15px;
   }
 
   .eyebrowSecond {
-    font-size: 18px;
+    top: 43px;
+
+    width: 55%;
+    left: 3% !important;
+
+    font-size: 13px;
   }
 
+
   .heading {
-    margin-top: 17px;
+    top: 72px;
+
+    width: 58%;
+    left: 0 !important;
   }
 
   .headingDark {
-    font-size: 49px;
-
+    font-size: 44px !important;
     letter-spacing: -2px;
   }
 
   .headingScript {
-    margin-left: 30px;
-
-    font-size: 58px;
+    font-size: 53px !important;
+    margin-top: 5px !important;
   }
 
-  .headingHeart {
-    font-size: 45px;
+
+  .headingUnderline {
+    top: 154px;
+
+    left: 13% !important;
+
+    width: 130px;
+    height: 18px;
   }
+
+  .headingUnderline span {
+    font-size: 9px;
+  }
+
 
   .intro {
-    font-size: 15px;
+    top: 181px;
+
+    left: 3% !important;
+
+    width: 55%;
+
+    font-size: 10px !important;
   }
 
-  .flourImage {
-    left: -110px;
-
-    width: 330px;
-  }
 
   .cupcake {
-    top: 210px;
+    top: 5px !important;
 
-    right: -45px;
+    right: 2% !important;
 
-    width: 250px;
+    width: 39% !important;
   }
 
-  .orderNote {
-    right: 0;
-
-    bottom: 0;
-
-    width: 275px;
-
-    min-height: 220px;
-
-    padding: 38px 22px 22px;
-  }
-
-  .orderNote h3 {
-    font-size: 24px;
-  }
-
-  .orderNote p {
-    font-size: 10px;
-  }
-
-  .orderButton {
-    min-width: 160px;
-
-    height: 40px;
-
-    font-size: 12px;
-  }
 
   .chooseHeading {
-    width: 330px;
+    top: 225px;
 
-    max-width: 100%;
+    width: 55% !important;
+  }
 
-    margin-bottom: 20px;
+
+  .contactOptions {
+    top: 264px;
+
+    width: 94% !important;
+
+    gap: 6px;
   }
 
   .contactCard {
-    min-height: 108px;
+    min-height: 64px !important;
 
-    padding: 15px 43px 15px 15px;
+    padding: 6px 9px 6px 7px !important;
 
-    border-radius: 15px;
+    gap: 9px;
+
+    border-radius: 11px;
   }
 
   .cardIcon {
-    flex-basis: 62px;
+    flex-basis: 45px;
 
-    width: 62px;
-    height: 62px;
-
-    margin-right: 17px;
+    width: 45px !important;
+    height: 45px !important;
   }
 
   .cardIcon > svg {
-    width: 29px;
-    height: 29px;
+    width: 21px !important;
+    height: 21px !important;
   }
 
   .iconHeart {
-    right: -5px;
+    width: 16px;
+    height: 16px;
 
-    bottom: -4px;
-
-    font-size: 19px;
+    font-size: 14px !important;
   }
 
   .cardContent h3 {
-    font-size: 17px;
+    font-size: 12px !important;
   }
 
   .cardValue {
-    font-size: 12px;
+    font-size: 8.5px !important;
   }
 
   .cardDescription {
-    margin-top: 4px;
-
-    font-size: 13px;
+    font-size: 7.8px !important;
   }
 
   .cardArrow {
-    right: 16px;
-
-    width: 16px;
-    height: 16px;
+    width: 12px !important;
+    height: 12px !important;
   }
+
+
+  /* Bottom composition */
+
+  .orderNote {
+    top: 535px;
+
+    width: 47% !important;
+
+    height: 125px;
+  }
+
+  .orderNoteContent {
+    padding: 13px 8px 7px;
+  }
+
+  .orderNote h3 {
+    font-size: 16px !important;
+  }
+
+  .orderNote p {
+    margin-bottom: 6px;
+
+    font-size: 7px !important;
+  }
+
+  .orderButton {
+    width: 145px;
+
+    height: 34px;
+
+    font-size: 8px;
+  }
+
+  .noteHeart {
+    top: 29px;
+    font-size: 22px;
+  }
+
 
   .thankYou {
-    font-size: 21px;
+    top: 667px;
+
+    width: 50%;
+
+    font-size: 16px !important;
   }
 
-  .thankYou span {
-    font-size: 21px;
+
+  .flourImage {
+    width: 52%;
+
+    left: -5%;
+    bottom: 0;
   }
 
   .coffeeImage {
-    right: -80px;
+    width: 39% !important;
 
-    width: 250px;
+    right: -4%;
+    bottom: 0;
   }
 
-  .promiseBar {
-    width: calc(100% - 24px);
 
-    padding: 18px;
-
-    border-radius: 25px;
+  .sparkleOne {
+    top: 174px;
   }
 
-  .promiseItem {
-    flex: 0 0 100%;
+  .sparkleTwo {
+    top: 325px;
   }
 
-  .promiseIcon {
-    flex-basis: 48px;
+  .sparkleThree {
+    bottom: 120px;
+  }
+}
 
-    width: 48px;
-    height: 48px;
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .inner {
+    min-height: 720px;
   }
 
-  .promiseItem strong {
-    font-size: 13px;
+  .eyebrow p {
+    font-size: 12px;
   }
 
-  .promiseItem span {
-    font-size: 10px;
+  .eyebrowSecond {
+    font-size: 12px;
   }
 
-  .bowl {
-    display: none;
+  .headingDark {
+    font-size: 40px !important;
+  }
+
+  .headingScript {
+    font-size: 48px !important;
+  }
+
+  .cupcake {
+    width: 38% !important;
+  }
+
+  .chooseHeading {
+    top: 215px;
+  }
+
+  .contactOptions {
+    top: 250px;
+  }
+
+  .orderNote {
+    top: 515px;
+
+    height: 115px;
+  }
+
+  .orderNote h3 {
+    font-size: 14px !important;
+  }
+
+  .orderNote p {
+    font-size: 6.5px !important;
+  }
+
+  .orderButton {
+    width: 130px;
+    height: 30px;
+
+    font-size: 7.5px;
+  }
+
+  .thankYou {
+    top: 640px;
+
+    font-size: 14px !important;
   }
 }

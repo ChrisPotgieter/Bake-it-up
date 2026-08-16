@@ -1,35 +1,35 @@
 .header {
-    position: relative;
-    background: #fcf4eb;
-    height: 130px;
-    z-index: 100;
+  position: relative;
+  background: #fcf4eb;
+  height: 130px;
+  z-index: 100;
 }
+
 .container {
-    max-width: 1450px;
-    height: 100%;
+  max-width: 1450px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 60px;
 
-    margin: 0 auto;
-    padding: 0 60px;
-
-    display: grid;
-    grid-template-columns: 260px 1fr 120px;
-    align-items: center;
+  display: grid;
+  grid-template-columns: 260px 1fr 120px;
+  align-items: center;
+  gap: 16px;
 }
 
 .logo {
-    position: relative;
-    width: 300px;
-    height: 130px;
-    overflow: visible;
+  position: relative;
+  width: 300px;
+  height: 130px;
+  overflow: visible;
 }
 
-.logoImage{
-    width:420px;
-    height:auto;
-
-    position:absolute;
-    left:-35px;
-    top:30px;
+.logoImage {
+  width: 200px;
+  height: auto;
+  position: absolute;
+  left: -35px;
+  top: 10px;
 }
 
 .nav {
@@ -48,14 +48,13 @@
 
 .navLink {
   position: relative;
-  font-family:var(--font-poppins), sans-serif;
+  font-family: var(--font-poppins), sans-serif;
   font-style: normal;
   color: #3f2a1f;
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   transition: 0.3s;
-  font-weight: 600;
 }
 
 .navLink:hover {
@@ -87,11 +86,13 @@
   color: #bf7a3b;
 }
 
+/* ---- actions / icons ---- */
+
 .actions {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-  gap: 26px;
+  justify-content: flex-end;
+  gap: 1rem;
 }
 
 .iconBtn {
@@ -99,102 +100,19 @@
   border: none;
   background: none;
   cursor: pointer;
-  color: #3b2418;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-  border-radius: 50%;
-  transition: 0.3s;
-}
-
-.iconBtn:hover {
-  background: var(--accent-light);
-}
-
-.badge {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #bc7a3b;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-}
-
-.menuToggle {
-  display: none;
-  border: none;
-  background: transparent;
-  color: var(--primary);
-  width: 40px;
-  height: 40px;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (max-width: 900px) {
-  .container {
-    height: auto;
-    padding: 18px 24px;
-  }
-
-  .logo img {
-    height: 60px;
-  }
-
-  .nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--background);
-    box-shadow: 0 12px 20px rgba(42, 24, 16, 0.08);
-    display: none;
-  }
-
-  .navOpen {
-    display: flex;
-  }
-
-  .navList {
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-    padding: 16px 24px 24px;
-    gap: 26px;
-  }
-
-  .menuToggle {
-    display: inline-flex;
-  }
-}
-
-@media (max-width: 480px) {
-  .container {
-    padding: 16px;
-  }
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.iconBtn {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 2.25rem;
   height: 2.25rem;
   color: #3b2a1e;
+  border-radius: 50%;
+  padding: 8px;
+  transition: 0.3s;
+}
+
+.iconBtn:hover {
+  background: var(--accent-light);
 }
 
 .iconBtn svg {
@@ -216,6 +134,9 @@
 
 .menuToggle {
   display: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   align-items: center;
   justify-content: center;
   width: 2.25rem;
@@ -228,18 +149,47 @@
   height: 1.5rem;
 }
 
-@media (max-width: 860px) {
+/* ---- overlay behind mobile nav ---- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 24, 16, 0.35);
+  z-index: 40;
+}
+
+/* ---- single mobile breakpoint ---- */
+
+@media (max-width: 900px) {
+  .container {
+    height: auto;
+    padding: 18px 24px;
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .logo {
+    width: 180px;
+    height: 70px;
+  }
+
+  .logoImage {
+    width: 140px;
+    left: -20px;
+    top: 4px;
+  }
+
   .menuToggle {
     display: inline-flex;
   }
 
   .nav {
     position: fixed;
-    inset: 0 0 0 auto;
     top: 0;
+    right: 0;
     height: 100dvh;
     width: min(80vw, 320px);
     background: #fbf1e4;
+    box-shadow: -12px 0 20px rgba(42, 24, 16, 0.08);
     transform: translateX(100%);
     transition: transform 0.25s ease;
     z-index: 50;
@@ -252,6 +202,28 @@
 
   .navList {
     flex-direction: column;
-    gap: 1.25rem;
+    align-items: flex-start;
+    width: 100%;
+    gap: 1.5rem;
+  }
+
+  .active::after,
+  .active::before {
+    left: 0;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 14px 16px;
+  }
+
+  .logo {
+    width: 150px;
+  }
+
+  .logoImage {
+    width: 120px;
   }
 }
