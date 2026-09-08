@@ -363,3 +363,67 @@ export function TiktokIcon({ className = "" }) {
     </svg>
   );
 }
+
+// TreatIcons.tsx — hand-drawn line icons matching the Hero doodle style
+export const CookieIcon = () => (
+  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M20 4c1 3 4 4 7 3-2 3 0 6 3 7-3 1-4 4-3 7-3-1-6 1-7 4-1-3-4-4-7-3 2-3 0-6-3-7 3-1 4-4 3-7 3 1 6-1 7-4Z"
+      stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"
+    />
+    <circle cx="16" cy="17" r="1.6" fill="currentColor" />
+    <circle cx="24" cy="15" r="1.6" fill="currentColor" />
+    <circle cx="26" cy="23" r="1.6" fill="currentColor" />
+    <circle cx="17" cy="25" r="1.6" fill="currentColor" />
+    <circle cx="22" cy="27" r="1.6" fill="currentColor" />
+  </svg>
+);
+
+export const CakeIcon = () => (
+  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M19 8c-1.2 0-2-1-2-2s.8-2 2-2 2 1.6 1 2.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M18 8v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    <rect x="8" y="19" width="24" height="12" rx="3" stroke="currentColor" strokeWidth="1.6" />
+    <path d="M8 19c2-4 6-6 12-6s10 2 12 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M8 25h24" stroke="currentColor" strokeWidth="1.4" strokeDasharray="1 5" strokeLinecap="round" />
+  </svg>
+);
+
+export const CupcakeIcon = () => (
+  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M13 18c-3-2-4-8 1-9 1-3 6-4 8-1 4-1 7 3 5 6 3 1 3 4 1 5H13Z"
+      stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"
+    />
+    <path d="M12 19l2 12c0 1.5 1.3 2 6 2s6-.5 6-2l2-12" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    <path d="M14 22c4 1.5 8 1.5 12 0" stroke="currentColor" strokeWidth="1.2" strokeDasharray="1 4" strokeLinecap="round" />
+  </svg>
+);
+
+export const BrownieIcon = () => (
+  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="10" width="24" height="20" rx="3" stroke="currentColor" strokeWidth="1.6" />
+    <path d="M8 22l24-8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    <circle cx="14" cy="15" r="1.2" fill="currentColor" />
+    <circle cx="22" cy="12" r="1.2" fill="currentColor" />
+    <circle cx="27" cy="24" r="1.2" fill="currentColor" />
+    <circle cx="16" cy="26" r="1.2" fill="currentColor" />
+  </svg>
+);
+
+export const CustomTreatIcon = () => (
+  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M20 30c-4-3-11-8-11-14 0-4 3-6 6-5 2 .7 3.5 2.3 5 4.5 1.5-2.2 3-3.8 5-4.5 3-1 6 1 6 5 0 6-7 11-11 14Z"
+      stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"
+    />
+    <path d="M6 9l2 2 2-2M32 9l-2 2-2-2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+  </svg>
+);
+
+export const LeafSprigIcon = () => (
+  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 32c10-1 18-9 20-22" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M12 28c3-6 4-11 3-18M20 22c4-3 7-7 8-13" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+  </svg>
+);

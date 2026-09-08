@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import styles from "./Contact.module.css";
 import {
@@ -6,13 +8,14 @@ import {
   FiMapPin,
   FiChevronRight,
 } from "react-icons/fi";
-
+import OrderCustomModal from "../CustomOrders/OrderCustomModal";
 import { FaWhatsapp } from "react-icons/fa";
-
+import { useState } from "react";
 import {
   HeartIcon,
   ArrowRightIcon,
 } from "../../ui/Icons/Icons";
+import Button from "../../ui/Button/Button";
 
 const CONTACT_OPTIONS = [
   {
@@ -61,21 +64,23 @@ function ContactIcon({ type }) {
 }
 
 export default function Contact() {
+    const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+
   return (
-    <section className={styles.contact}>
+    <section id="contact" className={styles.contact}>
       {/* Soft background glow */}
       <div className={styles.glow} />
 
-      {/* Decorative branch */}
+      {/* Decorative branch — visible on desktop AND mobile now */}
       <div className={styles.branch} aria-hidden="true">
-  <Image
-    src="/longLeaf.png"
-    alt=""
-    width={180}
-    height={500}
-    className={styles.branchImage}
-  />
-</div>
+        <Image
+          src="/longLeaf.png"
+          alt=""
+          width={180}
+          height={500}
+          className={styles.branchImage}
+        />
+      </div>
 
       {/* Decorative sparkles */}
       <span className={`${styles.sparkle} ${styles.sparkleOne}`}>✦</span>
@@ -130,7 +135,7 @@ export default function Contact() {
             />
           </div>
 
-          {/* Cooikie in middle */}
+          {/* Cookie in middle */}
           <div className={styles.cupcake}>
             <Image
               src="/chockChipCookkieInPlate.png"
@@ -143,37 +148,40 @@ export default function Contact() {
 
           {/* Custom order note */}
           <div className={styles.orderNote}>
-  <Image
-    src="/paperclipImage.png"
-    alt=""
-    fill
-    className={styles.orderNoteImage}
-  />
+            <Image
+              src="/paperclipImage.png"
+              alt=""
+              fill
+              className={styles.orderNoteImage}
+            />
 
-  <div className={styles.orderNoteContent}>
-    <div className={styles.noteHeart}>♡</div>
+            <div className={styles.orderNoteContent}>
+              <div className={styles.noteHeart}>♡</div>
 
-    <h3>
-      Custom order or
-      <br />
-      event coming up?
-    </h3>
+              <h3>
+                Custom order or
+                <br />
+                event coming up?
+              </h3>
 
-    <p>
-      Let us help make it extra special.
-      <br />
-      Share your ideas with us!
-      <span> ♡</span>
-    </p>
+              <p>
+                Let us help make it extra special.
+                <br />
+                Share your ideas with us!
+                <span> ♡</span>
+              </p>
 
-    <a href="/custom-orders" className={styles.orderButton}>
-      ORDER CUSTOM
-      <HeartIcon />
-    </a>
-
-    <div className={styles.noteLeaf}>⌁</div>
-  </div>
-</div>
+<Button
+  className={styles.orderButton}   // was: className="orderButton"
+  variant="secondary"
+  onClick={() => setIsOrderModalOpen(true)}
+  icon={<HeartIcon />}
+>
+  ORDER CUSTOM
+</Button>
+              
+            </div>
+          </div>
         </div>
 
         {/* =========================================
@@ -183,48 +191,48 @@ export default function Contact() {
 
           <div className={styles.contactPanel}>
 
-  <div className={styles.chooseHeading}>
-    <Image
-      src="/contactBanner.png"
-      alt="Choose your way"
-      width={600}
-      height={140}
-      className={styles.chooseBanner}
-    />
-  </div>
+            <div className={styles.chooseHeading}>
+              <Image
+                src="/contactBanner.png"
+                alt="Choose your way"
+                width={600}
+                height={140}
+                className={styles.chooseBanner}
+              />
+            </div>
 
-  <div className={styles.contactOptions}>
-    {CONTACT_OPTIONS.map((option) => (
-      <div
-        className={styles.contactCard}
-        key={option.type}
-      >
-        <div className={styles.cardIcon}>
-          <ContactIcon type={option.type} />
+            <div className={styles.contactOptions}>
+              {CONTACT_OPTIONS.map((option) => (
+                <div
+                  className={styles.contactCard}
+                  key={option.type}
+                >
+                  <div className={styles.cardIcon}>
+                    <ContactIcon type={option.type} />
 
-          <span className={styles.iconHeart}>
-            ♡
-          </span>
-        </div>
+                    <span className={styles.iconHeart}>
+                      ♡
+                    </span>
+                  </div>
 
-        <div className={styles.cardContent}>
-          <h3>{option.title}</h3>
+                  <div className={styles.cardContent}>
+                    <h3>{option.title}</h3>
 
-          <p className={styles.cardValue}>
-            {option.value}
-          </p>
+                    <p className={styles.cardValue}>
+                      {option.value}
+                    </p>
 
-          <p className={styles.cardDescription}>
-            {option.description}
-          </p>
-        </div>
+                    <p className={styles.cardDescription}>
+                      {option.description}
+                    </p>
+                  </div>
 
-        <FiChevronRight className={styles.cardArrow} />
-      </div>
-    ))}
-  </div>
+                  <FiChevronRight className={styles.cardArrow} />
+                </div>
+              ))}
+            </div>
 
-</div>
+          </div>
 
           <div className={styles.thankYou}>
             Thank you for supporting
@@ -243,44 +251,10 @@ export default function Contact() {
           </div>
         </div>
       </div>
-
-      {/* =========================================
-          BOTTOM PROMISE BAR
-      =========================================
-      <div className={styles.promiseBar}>
-
-        <div className={styles.promiseItem}>
-          <div className={styles.promiseIcon}>♡</div>
-          <div>
-            <strong>We love hearing from you!</strong>
-            <span>Every message makes our day. ♡</span>
-          </div>
-        </div>
-
-        <div className={styles.promiseDivider} />
-
-        <div className={styles.promiseItem}>
-          <div className={styles.promiseIcon}>🧁</div>
-          <div>
-            <strong>Ideas, feedback, or compliments?</strong>
-            <span>We’re always baking better with your thoughts.</span>
-          </div>
-        </div>
-
-        <div className={styles.promiseDivider} />
-
-        <div className={styles.promiseItem}>
-          <div className={styles.promiseIcon}>🍪</div>
-          <div>
-            <strong>Let’s bake more memories together!</strong>
-            <span>One sweet moment at a time. ♡</span>
-          </div>
-        </div>
-
-        <div className={styles.bowl}>♡</div>
-
-      </div>
-       */}
+       <OrderCustomModal
+        isOpen={isOrderModalOpen}
+        onClose={() => setIsOrderModalOpen(false)}
+      />
     </section>
   );
 }

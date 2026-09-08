@@ -1,0 +1,668 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+
+  background: #fffaf5;
+  color: var(--primary);
+
+  padding: 35px 0 0;
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+.container {
+  position: relative;
+  z-index: 2;
+
+  width: min(1120px, calc(100% - 80px));
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1.35fr 0.8fr 1.25fr;
+
+  min-height: 270px;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  padding-right: 60px;
+}
+
+.logo {
+  position: relative;
+
+  display: block;
+
+  width: 185px;
+  height: 140px;
+  margin-bottom: 45px;
+}
+
+.logoImage {
+  position: absolute;
+
+  width: 185px;
+  height: auto;
+
+  left: -15px;
+  top: -15px;
+}
+
+.tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  color: var(--accent);
+
+  font-family: var(--font-script);
+  font-size: 43px;
+
+  white-space: nowrap;
+}
+
+.tagline img {
+  width: 30px;
+  height: auto;
+}
+
+/* =========================================
+   BRAND DIVIDER
+========================================= */
+
+.divider {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 12px;
+}
+
+.divider span {
+  width: 25px;
+  height: 1px;
+
+  background: rgba(176, 146, 117, 0.45);
+}
+
+.divider svg {
+  width: 11px;
+  height: 11px;
+
+  color: var(--accent);
+}
+
+/* =========================================
+   BRAND TEXT
+========================================= */
+
+.brandText {
+  margin: 12px 0 0;
+
+  color: var(--secondary);
+
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* =========================================
+   SOCIALS
+========================================= */
+
+.socials {
+  display: flex;
+  gap: 10px;
+
+  margin-top: 17px;
+}
+
+.socials a {
+  width: 37px;
+  height: 37px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #f5e9db;
+
+  color: var(--primary);
+
+  font-size: 16px;
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.socials a:hover {
+  transform: translateY(-3px);
+
+  background: #eedcc9;
+  color: var(--accent);
+}
+
+/* =========================================
+   COLUMNS
+========================================= */
+
+.links,
+.contact {
+  border-left: 1px dashed rgba(176, 146, 117, 0.4);
+
+  padding-top: 35px;
+  padding-left: 45px;
+}
+
+/* =========================================
+   TITLES
+========================================= */
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 24px;
+}
+
+.sectionTitle svg {
+  width: 15px;
+  height: 15px;
+
+  color: var(--accent);
+}
+
+.sectionTitle h3 {
+  margin: 0;
+
+  font-family: var(--font-heading);
+
+  font-size: 21px;
+  font-weight: 700;
+
+  line-height: 1.2;
+}
+
+/* =========================================
+   LINKS
+========================================= */
+
+.links nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+
+  width: fit-content;
+
+  gap: 7px;
+
+  color: var(--secondary);
+
+  font-size: 16px;
+
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.links a:hover {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+.links a svg {
+  width: 13px;
+  height: 13px;
+
+  opacity: 0;
+
+  transition: opacity 0.2s ease;
+}
+
+.links a:hover svg {
+  opacity: 1;
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact {
+  position: relative;
+
+  min-height: 270px;
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+
+  gap: 13px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  font-size: 16px;
+}
+
+.contactItem span {
+  width: 20px;
+
+  color: var(--accent);
+
+  font-size: 16px;
+
+  text-align: center;
+}
+
+.contactItem a {
+  color: var(--secondary);
+
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.contactItem a:hover {
+  color: var(--accent);
+}
+
+.contactText {
+  margin: 20px 150px 0 0;
+
+  color: var(--secondary);
+
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* =========================================
+   COOKIE
+========================================= */
+
+.footerImage {
+  position: absolute;
+
+  right: -10px;
+  bottom: -10px;
+
+  width: 155px;
+}
+
+.footerImage img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  transform: scaleX(-1);
+}
+
+/* =========================================
+   THANK YOU
+========================================= */
+
+.bottomMessage {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 10px 20px 17px;
+
+  color: var(--accent);
+
+  font-family: var(--font-script);
+
+  font-size: 35px;
+
+  text-align: center;
+}
+
+.bottomMessage img {
+  width: 45px;
+}
+
+.bottomMessage svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* =========================================
+   COPYRIGHT
+========================================= */
+
+.bottom {
+  position: relative;
+  z-index: 2;
+
+  width: min(1120px, calc(100% - 80px));
+  margin: 0 auto;
+
+  padding: 15px 0 18px;
+
+  border-top: 1px solid rgba(176, 146, 117, 0.25);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #927e6a;
+
+  font-size: 13px;
+}
+
+.legal {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+.legal svg {
+  width: 11px;
+  height: 11px;
+
+  color: var(--accent);
+}
+
+.bottom a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bottom a:hover {
+  color: var(--accent);
+}
+
+/* =========================================
+   DECORATIONS
+========================================= */
+
+.decorHeart {
+  position: absolute;
+
+  right: 4%;
+  top: 12%;
+
+  color: rgba(207, 141, 77, 0.25);
+
+  font-size: 30px;
+
+  transform: rotate(12deg);
+}
+
+.decorDot {
+  position: absolute;
+
+  right: 1.5%;
+  top: 48%;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #dca260;
+
+  opacity: 0.4;
+}
+
+.decorLeaf {
+  position: absolute;
+
+  right: -10px;
+  bottom: 75px;
+
+  opacity: 0.2;
+
+  transform: rotate(-12deg);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .container {
+    width: min(700px, calc(100% - 50px));
+
+    grid-template-columns: 1fr 1fr;
+
+    row-gap: 20px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+
+    padding-right: 0;
+    padding-bottom: 25px;
+
+    border-bottom: 1px dashed rgba(176, 146, 117, 0.35);
+  }
+
+  .links,
+  .contact {
+    border-left: none;
+
+    padding-top: 25px;
+  }
+
+  .links {
+    padding-left: 0;
+  }
+
+  .contact {
+    padding-left: 30px;
+  }
+
+  .footerImage {
+    width: 130px;
+  }
+
+  .contactText {
+    margin-right: 130px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .footer {
+    padding-top: 15px;
+  }
+
+  .container {
+    width: calc(100% - 36px);
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+  }
+
+  /* BRAND */
+
+  .brand {
+    padding: 10px 0 25px;
+
+    border-bottom: 1px dashed rgba(176, 146, 117, 0.35);
+  }
+
+  .logo {
+    width: 155px;
+    height: 120px;
+  }
+
+  .logoImage {
+    width: 155px;
+
+    left: -15px;
+    top: -15px;
+  }
+
+  .tagline {
+    font-size: 35px;
+  }
+
+  .tagline img {
+    width: 26px;
+  }
+
+  /* EXPLORE */
+
+  .links {
+    padding: 25px 0;
+
+    border-bottom: 1px dashed rgba(176, 146, 117, 0.35);
+  }
+
+  .sectionTitle {
+    justify-content: center;
+
+    margin-bottom: 18px;
+  }
+
+  .sectionTitle h3 {
+    font-size: 20px;
+  }
+
+  .links nav {
+    align-items: center;
+
+    gap: 12px;
+  }
+
+  /* CONTACT */
+
+  .contact {
+    min-height: 0;
+
+    padding: 25px 0 5px;
+  }
+
+  .contactItem {
+    justify-content: center;
+
+    font-size: 16px;
+  }
+
+  .contactText {
+    margin: 15px 0 0;
+    text-align: center;
+    font-size: 15px;
+  }
+
+  .footerImage {
+    position: static;
+
+    width: 140px;
+
+    margin: 8px auto 0;
+  }
+
+  /* THANK YOU */
+
+  .bottomMessage {
+    gap: 6px;
+
+    padding: 10px 15px 15px;
+
+    font-size: 31px;
+  }
+
+  .bottomMessage img {
+    width: 30px;
+  }
+
+  /* COPYRIGHT */
+
+  .bottom {
+    width: calc(100% - 36px);
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 14px 0 18px;
+
+    font-size: 12px;
+
+    text-align: center;
+  }
+
+  .decorHeart {
+    display: none;
+  }
+
+  .decorLeaf {
+    width: 50px;
+
+    right: -10px;
+    bottom: 80px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 400px) {
+  .logo {
+    width: 140px;
+    height: 110px;
+  }
+
+  .logoImage {
+    width: 140px;
+  }
+
+  .tagline {
+    font-size: 35px;
+  }
+
+  .tagline img {
+    display: none;
+  }
+
+  .bottomMessage {
+    font-size: 18px;
+  }
+
+  .bottomMessage img {
+    display: none;
+  }
+}

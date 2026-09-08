@@ -1,29 +1,78 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "./Header.module.css";
 import { SearchIcon, BagIcon, MenuIcon, CloseIcon } from "../../ui/Icons/Icons";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#" },
-  { label: "Our Bakes", href: "#" },
-  { label: "About Us", href: "#" },
-  { label: "Custom Orders", href: "#" },
-  { label: "Contact", href: "#" },
+  { label: "Home", href: "/", sectionId: "hero" },
+  { label: "Make a order", href: "/order" },
+  { label: "Contact us", href: "/#contact", sectionId: "contact" },
 ];
 
-export default function Header({ activeLabel = "Home", cartCount = 0 }) {
+export default function Header({ cartCount = 0 }) {
   const [open, setOpen] = useState(false);
+  const [activeLabel, setActiveLabel] = useState("Home");
+  const pathname = usePathname();
 
-  // lock body scroll while the mobile nav is open
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  // scroll-spy for Home / Contact us while on the homepage;
+  // otherwise highlight based on the current route
+  useEffect(() => {
+    if (pathname !== "/") {
+      const match = NAV_LINKS.find((l) => l.href === pathname);
+      setActiveLabel(match ? match.label : "");
+      return;
+    }
+
+    const sections = NAV_LINKS
+      .filter((l) => l.sectionId)
+      .map((l) => ({ ...l, el: document.getElementById(l.sectionId) }))
+      .filter((l) => l.el);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const match = sections.find((s) => s.el === entry.target);
+            if (match) setActiveLabel(match.label);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
+    );
+
+    sections.forEach((s) => observer.observe(s.el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const handleNavClick = useCallback(
+    (item) => (e) => {
+      setOpen(false);
+      if (!item.sectionId) return; // plain route, e.g. /order
+
+      if (pathname === "/") {
+        e.preventDefault();
+        document
+          .getElementById(item.sectionId)
+          ?.scrollIntoView({ behavior: "smooth" });
+        setActiveLabel(item.label);
+      }
+      // else: let Link do a normal nav to "/#section"
+    },
+    [pathname]
+  );
 
   return (
     <header className={styles.header}>
@@ -48,7 +97,7 @@ export default function Header({ activeLabel = "Home", cartCount = 0 }) {
                   className={`${styles.navLink} ${
                     item.label === activeLabel ? styles.active : ""
                   }`}
-                  onClick={() => setOpen(false)}
+                  onClick={handleNavClick(item)}
                 >
                   {item.label}
                 </Link>
@@ -58,17 +107,7 @@ export default function Header({ activeLabel = "Home", cartCount = 0 }) {
         </nav>
 
         <div className={styles.actions}>
-          <button className={styles.iconBtn} aria-label="Search">
-            <SearchIcon />
-          </button>
-
-          <button className={styles.iconBtn} aria-label="Cart">
-            <BagIcon />
-            {cartCount > 0 && (
-              <span className={styles.cartBadge}>{cartCount}</span>
-            )}
-          </button>
-
+        
           <button
             type="button"
             className={styles.menuToggle}

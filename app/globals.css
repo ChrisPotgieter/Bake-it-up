@@ -1,10 +1,11 @@
 :root {
   --background: #fcf4eb;
   --background-dark: #f5e8d6;
-  --primary: #3d2418;
+  --primary: #533B1F;
   --secondary: #6f5140;
-  --accent: #c98342;
-  --accent-dark: #a86530;
+  --accent:  #B09275;
+  --accent-dark:#a8977d;
+  --accent-green:#9CAF88;
   --accent-soft: #f6e3c8;
   --accent-light: #f3d9b7;
   --white: #ffffff;
@@ -13,7 +14,7 @@
   --shadow: 0 15px 40px rgba(107, 65, 22, 0.08);
   --transition: 0.35s ease;
   --font-heading: var(--font-playfair);
-  --font-script: var(--font-alexBrush);
+  --font-script: var(--font-oatmilk);
   --font-body: var(--font-poppins);
 }
 

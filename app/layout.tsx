@@ -13,7 +13,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import type { ReactNode } from "react";
-
+import localFont from "next/font/local";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -42,9 +42,15 @@ const alexBrush = Alex_Brush({
   variable: "--font-alexBrush",
 });
 
+const oatmilk = localFont({
+  src: "../public/font/Silver Pen.otf",
+  variable: "--font-oatmilk",
+  display: "swap",
+});
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${playball.variable} ${poppins.variable} ${alexBrush.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${playball.variable} ${poppins.variable} ${alexBrush.variable} ${oatmilk.variable}`}>
       <body>{children}</body>
     </html>
   );
