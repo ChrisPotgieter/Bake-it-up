@@ -56,7 +56,12 @@
   font-size: 0.92rem;
   line-height: 1.5;
 }
-
+.errorNote {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #b3402f;
+}
 .messageBox {
   width: 100%;
   background: #fff;

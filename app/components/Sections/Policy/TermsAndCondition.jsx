@@ -26,12 +26,12 @@ export default function TermsAndConditions() {
             ready time and the cost of your order.
           </li>
           <li>
-            If you've chosen delivery, we send a second email adding
+            If you have chosen delivery, we send a second email adding
             the delivery fee, charged by our courier partner, Courier
             Guy, based on your location.
           </li>
           <li>
-            Your order is only confirmed once we've replied and you've
+            Your order is only confirmed once we have replied and you have
             agreed to the price and time. Submitting the form is a
             request, not a guaranteed booking.
           </li>
@@ -54,8 +54,8 @@ export default function TermsAndConditions() {
           total and communicated in the second confirmation email.
           Once your order has been handed to Courier Guy, delivery
           times and handling are subject to their service — Bake It Up
-          isn't responsible for delays or issues that occur once the
-          order is in the courier's care, though we're happy to help
+          is not responsible for delays or issues that occur once the
+          order is in the courier's care, though we are happy to help
           you follow up if something goes wrong.
         </p>
 
@@ -80,8 +80,8 @@ export default function TermsAndConditions() {
           Our products are baked in a kitchen that handles common
           allergens (including gluten, dairy, eggs, and nuts). If you
           have any allergies or dietary requirements, please let us
-          know when placing your order — we'll do our best to
-          accommodate you, but we can't guarantee an allergen-free
+          know when placing your order ,we will do our best to
+          accommodate you, but we cannot guarantee an allergen-free
           environment.
         </p>
 
@@ -89,8 +89,8 @@ export default function TermsAndConditions() {
         <p>
           Please double-check your order details (items, quantities,
           date, and address) before submitting. We prepare orders
-          based on the information provided, so it's your
-          responsibility to make sure it's correct.
+          based on the information provided, so it is your
+          responsibility to make sure it is correct.
         </p>
 
         <h2>8. Limitation of Liability</h2>
@@ -110,11 +110,11 @@ export default function TermsAndConditions() {
         <h2>10. Contact Us</h2>
         <p>
           Questions about an order or these terms? Reach us at{" "}
-          <a href="mailto:info@blueberrygoose.co.za">
-            info@blueberrygoose.co.za
+          <a href="mailto:bakeitup.orders@gmail.com">
+            bakeitup.orders@gmail.com
           </a>{" "}
           or{" "}
-          <a href="tel:0748090774">074 809 0774</a>.
+          <a href="tel:0710406744">0710406744</a>.
         </p>
       </div>
     </main>

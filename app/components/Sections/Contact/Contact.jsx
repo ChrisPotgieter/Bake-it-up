@@ -21,20 +21,14 @@ const CONTACT_OPTIONS = [
   {
     type: "email",
     title: "Email Us",
-    value: "yolandiesmit98@gmail.com",
+    value: "bakeitup.orders@gmail.com",
     description: "We'll get back to you as soon as we can!",
   },
   {
     type: "phone",
-    title: "Call / WhatsApp",
+    title: "WhatsApp",
     value: "+27 71 040 6744",
     description: "Chat with us for quick questions or orders.",
-  },
-  {
-    type: "hours",
-    title: "Our Hours",
-    value: "Mon – Sat: 8am – 6pm",
-    description: "Sun: 9am – 2pm",
   },
   {
     type: "location",

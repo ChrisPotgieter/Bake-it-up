@@ -8,23 +8,22 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.container}>
 
-        {/* BRAND */}
-        <div className={styles.brand}>
-          <Link href="/" className={styles.logo}>
-            <Image
-              src="/logo.png"
-              alt="Bake It Up"
-              width={320}
-              height={320}
-              className={styles.logoImage}
-            />
-          </Link>
+        {/* 1. LOGO */}
+        <Link href="/" className={styles.logo}>
+          <Image
+            src="/logo.png"
+            alt="Bake It Up"
+            width={320}
+            height={320}
+            className={styles.logoImage}
+          />
+        </Link>
 
+        {/* 2. DESCRIPTION */}
+        <div className={styles.brand}>
           <div className={styles.tagline}>
             <Image src="/leftLeaf.png" alt="" width={42} height={22} />
-
             <span>Made with love, just for you</span>
-
             <Image src="/rightLeaf.png" alt="" width={42} height={22} />
           </div>
 
@@ -49,16 +48,13 @@ export default function Footer() {
               ◎
             </a>
 
-            <a
-              href="mailto:bakeitup.orders@gmail.com"
-              aria-label="Email"
-            >
+            <a href="mailto:bakeitup.orders@gmail.com" aria-label="Email">
               ✉
             </a>
           </div>
         </div>
 
-        {/* EXPLORE */}
+        {/* 3. EXPLORE */}
         <div className={styles.links}>
           <div className={styles.sectionTitle}>
             <HeartIcon />
@@ -66,9 +62,7 @@ export default function Footer() {
           </div>
 
           <nav>
-            <Link href="/">
-              Home
-            </Link>
+            <Link href="/">Home</Link>
 
             <Link href="/order">
               Make an order
@@ -82,7 +76,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        {/* CONTACT */}
+        {/* 4. GET IN TOUCH */}
         <div className={styles.contact}>
           <div className={styles.sectionTitle}>
             <HeartIcon />
@@ -92,9 +86,7 @@ export default function Footer() {
           <div className={styles.contactDetails}>
             <div className={styles.contactItem}>
               <span>☎</span>
-              <a href="tel:0710406744">
-                071 040 6744
-              </a>
+              <a href="tel:0710406744">071 040 6744</a>
             </div>
 
             <div className={styles.contactItem}>
@@ -110,74 +102,39 @@ export default function Footer() {
             <br />
             place an order?
           </p>
+        </div>
 
-          <div className={styles.footerImage}>
-            <Image
-              src="/chocCookie.png"
-              alt=""
-              width={380}
-              height={340}
-            />
-          </div>
+        {/* 5. COOKIE */}
+        <div className={styles.footerImage}>
+          <Image src="/chocCookie.png" alt="" width={380} height={340} />
         </div>
       </div>
 
       {/* THANK YOU */}
       <div className={styles.bottomMessage}>
-        <Image
-          src="/leftLeaf.png"
-          alt=""
-          width={55}
-          height={26}
-        />
-
+        <Image src="/leftLeaf.png" alt="" width={55} height={26} />
         <HeartIcon />
-
-        <span>
-          Thank you for supporting small & sweet!
-        </span>
-
+        <span>Thank you for supporting small & sweet!</span>
         <HeartIcon />
-
-        <Image
-          src="/rightLeaf.png"
-          alt=""
-          width={55}
-          height={26}
-        />
+        <Image src="/rightLeaf.png" alt="" width={55} height={26} />
       </div>
 
       {/* COPYRIGHT */}
       <div className={styles.bottom}>
-        <span>
-          © 2026 Bake It Up! All rights reserved.
-        </span>
+        <span>© 2026 Bake It Up! All rights reserved.</span>
 
         <div className={styles.legal}>
-          <Link href="/privacy">
-            Privacy Policy
-          </Link>
-
+          <Link href="/privacy">Privacy Policy</Link>
           <HeartIcon />
-
-          <Link href="/terms">
-            Terms & Conditions
-          </Link>
+          <Link href="/terms">Terms & Conditions</Link>
         </div>
       </div>
 
       {/* DECORATIONS */}
       <div className={styles.decorHeart}>♡</div>
-
       <div className={styles.decorDot} />
-
       <div className={styles.decorLeaf}>
-        <Image
-          src="/rightLeaf.png"
-          alt=""
-          width={80}
-          height={38}
-        />
+        <Image src="/rightLeaf.png" alt="" width={80} height={38} />
       </div>
     </footer>
   );

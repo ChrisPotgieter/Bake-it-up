@@ -34,7 +34,7 @@ export const MENU: MenuCategory[] = [
       { id: "large", label: "Large ±8–12cm" },
     ],
     variants: [
-      { id: "simple", label: "Simple Cookies", description: "1–3 colours, standard designs & shape" ,image: "/royalIced.png"},
+      { id: "simple", label: "Basic Cookies", description: "1–3 colours, standard designs & shape" ,image: "/royalIced.png"},
       { id: "detailed", label: "Detailed Cookies", description: "Multiple colours, detailed designs, character or special shape" ,image: "/detailedRoyalIced.png" },
       { id: "mix", label: "Mix or Custom Cookies", description: "Combination of styles — priced on request" ,image: "/multipleCookies.png" },
     ],

@@ -661,9 +661,8 @@
   color: var(--accent);
 }
 
-.orderButton {
+.orderButton.orderButton {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
 
@@ -677,6 +676,7 @@
   box-sizing: border-box;
 
   border-radius: 9px;
+  border: 1px solid var(--accent);
 
   text-decoration: none;
 
@@ -684,27 +684,31 @@
   color: #fffaf3;
 
   font-family: var(--font-poppins);
-
   font-size: 13px;
   font-weight: 600;
-
   letter-spacing: 0.1px;
 
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
-.orderButton:hover {
+.orderButton.orderButton:hover {
   transform: translateY(-2px);
 
-  box-shadow:
-    0 5px 12px rgba(155, 91, 38, 0.22);
+  background: #9b5b26;          /* slightly darker than --accent */
+  color: #fffaf3;
+  border-color: #9b5b26;
+
+  box-shadow: 0 5px 12px rgba(155, 91, 38, 0.22);
 }
 
-.orderButton svg {
+.orderButton.orderButton svg {
   width: 17px;
   height: 17px;
+  color: inherit;
 }
 
 .noteLeaf {

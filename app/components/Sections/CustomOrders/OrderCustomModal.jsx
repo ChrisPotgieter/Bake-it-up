@@ -1,24 +1,50 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import { FiX } from "react-icons/fi";
 import { HeartIcon } from "../../ui/Icons/Icons";
 import styles from "./OrderCustomModal.module.css";
+
+const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+const TEMPLATE_NEW_ORDER = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_NEW_ORDER;
+const TEMPLATE_ORDER_RECEIVED =
+  process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ORDER_RECEIVED;
+const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+// User text goes into an HTML email, so escape it first
+const escapeHtml = (s) =>
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/\n/g, "<br/>");
+
+const isValidEmail = (s) => /^\S+@\S+\.\S+$/.test(s);
 
 export default function OrderCustomModal({ isOpen, onClose }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+
+  // Keep the latest onClose without re-running the effect below
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   // Close on ESC + lock scroll while open
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKey = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current();
     };
 
     document.addEventListener("keydown", handleKey);
@@ -28,38 +54,96 @@ export default function OrderCustomModal({ isOpen, onClose }) {
       document.removeEventListener("keydown", handleKey);
       document.body.style.overflow = "";
       setSent(false);
+      setError("");
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
-  const canSend = name.trim() && (phone.trim() || email.trim()) && message.trim();
+  const canSend =
+    name.trim() && (phone.trim() || email.trim()) && message.trim();
 
   const handleSendMessage = async () => {
-    if (!canSend) return;
+    if (!canSend || sending) return;
 
-    // TODO: wire this up to your actual send mechanism
-    // (API route, email service, form handler, etc.)
-    // Example placeholder using a mailto fallback:
-    const body = [
-      `Name: ${name.trim()}`,
-      phone.trim() && `Phone: ${phone.trim()}`,
-      email.trim() && `Email: ${email.trim()}`,
-      "",
-      message.trim(),
-    ]
-      .filter(Boolean)
-      .join("\n");
+    if (email.trim() && !isValidEmail(email.trim())) {
+      setError("That email address doesn't look right.");
+      return;
+    }
 
-    window.location.href = `mailto:yolandiesmit98@gmail.com?subject=Custom Order Idea from ${encodeURIComponent(
-      name.trim()
-    )}&body=${encodeURIComponent(body)}`;
+    setSending(true);
+    setError("");
 
-    setSent(true);
-    setName("");
-    setPhone("");
-    setEmail("");
-    setMessage("");
+    const orderRef = `CUS-${Date.now().toString(36).toUpperCase()}`;
+    const orderDate = new Date().toLocaleString("en-ZA", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
+
+    const commonParams = {
+      orderRef,
+      orderDate,
+      name: name.trim(),
+      email: email.trim() || "Not provided",
+      phone: phone.trim() || "Not provided",
+    };
+
+    // Same fields the "new order" template already uses, with defaults
+    const ownerParams = {
+      ...commonParams,
+      orderItemsHtml: `
+        <tr>
+          <td style="padding:8px 0;border-bottom:1px solid #eee4d5;">
+            Custom order idea
+          </td>
+          <td style="padding:8px 0;border-bottom:1px solid #eee4d5;color:#75664f;">
+            ${escapeHtml(message.trim())}
+          </td>
+          <td style="padding:8px 0;border-bottom:1px solid #eee4d5;text-align:right;">
+            Quote
+          </td>
+        </tr>`,
+      subtotal: "To be quoted",
+      total: "To be quoted",
+      note: message.trim(),
+      deliveryType: "To be confirmed",
+      address: "To be confirmed",
+      deliveryInstructions: "None",
+      deliveryDate: "To be confirmed",
+      deliveryTime: "To be confirmed",
+    };
+
+    try {
+      await emailjs.send(SERVICE_ID, TEMPLATE_NEW_ORDER, ownerParams, {
+        publicKey: PUBLIC_KEY,
+      });
+
+      // Confirmation to the customer, only if they gave an email.
+      // A failure here shouldn't make the whole send look failed.
+      if (email.trim()) {
+        try {
+          await emailjs.send(
+            SERVICE_ID,
+            TEMPLATE_ORDER_RECEIVED,
+            commonParams,
+            { publicKey: PUBLIC_KEY }
+          );
+        } catch (err) {
+          console.error("Customer confirmation failed:", err);
+        }
+      }
+
+      setSent(true);
+      setName("");
+      setPhone("");
+      setEmail("");
+      setMessage("");
+    } catch (err) {
+      console.error("EmailJS send failed:", err);
+      setError("Something went wrong sending your message. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -78,7 +162,11 @@ export default function OrderCustomModal({ isOpen, onClose }) {
         <div className={styles.header}>
           <span className={styles.heart}>♡</span>
           <h2 id="order-custom-title">Tell us your idea</h2>
-          <p>A birthday theme, a flavour you're craving, a colour palette anything. Write it down and send it our way, or head straight to the order page.</p>
+          <p>
+            A birthday theme, a flavour you're craving, a colour palette,
+            anything. Write it down and send it our way, or head straight to
+            the order page.
+          </p>
         </div>
 
         <div className={styles.fieldRow}>
@@ -117,6 +205,7 @@ export default function OrderCustomModal({ isOpen, onClose }) {
         />
 
         {sent && <p className={styles.sentNote}>Your message is on its way! ♡</p>}
+        {error && <p className={styles.errorNote}>{error}</p>}
 
         <div className={styles.actions}>
           <Link href="/order" className={styles.orderButton} onClick={onClose}>
@@ -128,9 +217,9 @@ export default function OrderCustomModal({ isOpen, onClose }) {
             type="button"
             className={styles.sendButton}
             onClick={handleSendMessage}
-            disabled={!canSend}
+            disabled={!canSend || sending}
           >
-            SEND MESSAGE
+            {sending ? "SENDING..." : "SEND MESSAGE"}
           </button>
         </div>
       </div>

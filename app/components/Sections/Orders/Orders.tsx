@@ -49,6 +49,7 @@ type CartLine = {
   lineQty: number;
   unitPrice: number | "quote";
   designNote?: string;
+  image?: string;
 };
 
 const categoryIcon = (icon: MenuCategory["icon"]) =>
@@ -283,6 +284,7 @@ useEffect(() => {
           lineQty: 1,
           unitPrice: price,
           designNote: category.requiresDesignNote ? designNote.trim() : undefined,
+          image: variant.image ?? category.image,
         },
       ];
     });
@@ -1258,18 +1260,21 @@ const fileToBase64 = (file: File): Promise<string> =>
                 }
                 key={line.id}
               >
-                <div
-                  className={
-                    styles.orderIcon
-                  }
-                >
-                  {line.categoryName ===
-                  "Brownies" ? (
-                    <BrownieIcon />
-                  ) : (
-                    <CookieIcon />
-                  )}
-                </div>
+                <div className={styles.orderIcon}>
+  {line.image ? (
+    <Image
+      src={line.image}
+      alt={line.variantLabel}
+      width={48}
+      height={48}
+      className={styles.orderImage}
+    />
+  ) : line.categoryName === "Brownies" ? (
+    <BrownieIcon />
+  ) : (
+    <CookieIcon />
+  )}
+</div>
 
                 <div
                   className={

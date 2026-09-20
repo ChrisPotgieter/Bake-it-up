@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
           <li>Your name</li>
           <li>Email address</li>
           <li>Phone number</li>
-          <li>Delivery address (if you choose delivery)</li>
+          <li>Address (only for delivery purposes)</li>
           <li>Details of your order (items, quantities, occasion, special requests)</li>
         </ul>
         <p>
@@ -50,8 +50,8 @@ export default function PrivacyPolicy() {
         <h2>3. How Orders Work (and What That Means for Your Data)</h2>
         <p>
           When you submit an order request, we review it and reply by
-          email with the ready time and total cost. If you've chosen
-          delivery, we'll follow up with a second email that adds the
+          email with the ready time and total cost. If you have chosen
+          delivery, we will follow up with a second email that adds the
           Courier Guy delivery fee. Your order and contact details are
           kept only for as long as needed to fulfil the order and for
           our basic business records afterward.
@@ -71,7 +71,7 @@ export default function PrivacyPolicy() {
           </li>
         </ul>
         <p>
-          We don't share your information with anyone else except
+          We do not share your information with anyone else except
           where required by law.
         </p>
 
@@ -96,7 +96,7 @@ export default function PrivacyPolicy() {
         <p>
           This website may use basic cookies to help it function
           properly (for example, remembering items in your order form).
-          We don't use cookies to track you across other websites.
+          We do not use cookies to track you across other websites.
         </p>
 
         <h2>8. Changes to This Policy</h2>

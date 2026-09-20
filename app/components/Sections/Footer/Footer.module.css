@@ -5,11 +5,11 @@
   background: #fffaf5;
   color: var(--primary);
 
-  padding: 35px 0 0;
+  padding: 20px 0 0;
 }
 
 /* =========================================
-   MAIN
+   MAIN: Logo / Description / Explore / Contact / Cookie
 ========================================= */
 
 .container {
@@ -20,13 +20,33 @@
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: 1.35fr 0.8fr 1.25fr;
+  grid-template-columns: 150px 1.2fr 0.6fr 1fr 120px;
+  align-items: center;
 
-  min-height: 270px;
+  min-height: 0;
 }
 
 /* =========================================
-   BRAND
+   1. LOGO
+========================================= */
+
+.logo {
+  display: block;
+
+  width: 150px;
+  height: auto;
+  margin: 0;
+}
+
+.logoImage {
+  display: block;
+
+  width: 150px;
+  height: auto;
+}
+
+/* =========================================
+   2. DESCRIPTION
 ========================================= */
 
 .brand {
@@ -36,27 +56,7 @@
 
   text-align: center;
 
-  padding-right: 60px;
-}
-
-.logo {
-  position: relative;
-
-  display: block;
-
-  width: 185px;
-  height: 140px;
-  margin-bottom: 45px;
-}
-
-.logoImage {
-  position: absolute;
-
-  width: 185px;
-  height: auto;
-
-  left: -15px;
-  top: -15px;
+  padding: 0 30px;
 }
 
 .tagline {
@@ -69,7 +69,7 @@
   color: var(--accent);
 
   font-family: var(--font-script);
-  font-size: 43px;
+  font-size: 30px;
 
   white-space: nowrap;
 }
@@ -79,17 +79,13 @@
   height: auto;
 }
 
-/* =========================================
-   BRAND DIVIDER
-========================================= */
-
 .divider {
   display: flex;
   align-items: center;
 
   gap: 10px;
 
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 .divider span {
@@ -106,12 +102,8 @@
   color: var(--accent);
 }
 
-/* =========================================
-   BRAND TEXT
-========================================= */
-
 .brandText {
-  margin: 12px 0 0;
+  margin: 8px 0 0;
 
   color: var(--secondary);
 
@@ -119,15 +111,11 @@
   line-height: 1.55;
 }
 
-/* =========================================
-   SOCIALS
-========================================= */
-
 .socials {
   display: flex;
   gap: 10px;
 
-  margin-top: 17px;
+  margin-top: 12px;
 }
 
 .socials a {
@@ -158,20 +146,18 @@
 }
 
 /* =========================================
-   COLUMNS
+   3 + 4. EXPLORE / CONTACT COLUMNS
 ========================================= */
 
 .links,
 .contact {
+  align-self: stretch;
+
   border-left: 1px dashed rgba(176, 146, 117, 0.4);
 
-  padding-top: 35px;
-  padding-left: 45px;
+  padding: 20px 0 20px 32px;
+  min-height: 0;
 }
-
-/* =========================================
-   TITLES
-========================================= */
 
 .sectionTitle {
   display: flex;
@@ -179,7 +165,7 @@
 
   gap: 9px;
 
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .sectionTitle svg {
@@ -200,15 +186,13 @@
   line-height: 1.2;
 }
 
-/* =========================================
-   LINKS
-========================================= */
+/* EXPLORE LINKS */
 
 .links nav {
   display: flex;
   flex-direction: column;
 
-  gap: 14px;
+  gap: 10px;
 }
 
 .links a {
@@ -246,14 +230,10 @@
   opacity: 1;
 }
 
-/* =========================================
-   CONTACT
-========================================= */
+/* CONTACT */
 
 .contact {
   position: relative;
-
-  min-height: 270px;
 }
 
 .contactDetails {
@@ -295,7 +275,7 @@
 }
 
 .contactText {
-  margin: 20px 150px 0 0;
+  margin: 14px 0 0;
 
   color: var(--secondary);
 
@@ -304,16 +284,13 @@
 }
 
 /* =========================================
-   COOKIE
+   5. COOKIE
 ========================================= */
 
 .footerImage {
-  position: absolute;
-
-  right: -10px;
-  bottom: -10px;
-
-  width: 155px;
+  width: 250px;
+  margin-left: auto;
+  justify-self: end;
 }
 
 .footerImage img {
@@ -339,13 +316,12 @@
 
   gap: 10px;
 
-  padding: 10px 20px 17px;
+  padding: 6px 20px 8px;
 
   color: var(--accent);
 
   font-family: var(--font-script);
-
-  font-size: 35px;
+  font-size: 28px;
 
   text-align: center;
 }
@@ -360,17 +336,18 @@
 }
 
 /* =========================================
-   COPYRIGHT
+   COPYRIGHT (FULL WIDTH)
 ========================================= */
 
 .bottom {
   position: relative;
   z-index: 2;
 
-  width: min(1120px, calc(100% - 80px));
-  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
 
-  padding: 15px 0 18px;
+  padding: 10px 40px 12px;
 
   border-top: 1px solid rgba(176, 146, 117, 0.25);
 
@@ -463,11 +440,15 @@
     row-gap: 20px;
   }
 
+  .logo {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
   .brand {
     grid-column: 1 / -1;
 
-    padding-right: 0;
-    padding-bottom: 25px;
+    padding: 0 0 25px;
 
     border-bottom: 1px dashed rgba(176, 146, 117, 0.35);
   }
@@ -488,11 +469,14 @@
   }
 
   .footerImage {
-    width: 130px;
+    grid-column: 1 / -1;
+    justify-self: center;
+
+    width: 110px;
   }
 
-  .contactText {
-    margin-right: 130px;
+  .bottom {
+    padding: 10px 25px 12px;
   }
 }
 
@@ -510,11 +494,22 @@
 
     display: flex;
     flex-direction: column;
-
-    min-height: 0;
   }
 
-  /* BRAND */
+  /* LOGO */
+
+  .logo {
+    align-self: center;
+
+    width: 130px;
+    margin: 0 auto 10px;
+  }
+
+  .logoImage {
+    width: 130px;
+  }
+
+  /* DESCRIPTION */
 
   .brand {
     padding: 10px 0 25px;
@@ -522,20 +517,8 @@
     border-bottom: 1px dashed rgba(176, 146, 117, 0.35);
   }
 
-  .logo {
-    width: 155px;
-    height: 120px;
-  }
-
-  .logoImage {
-    width: 155px;
-
-    left: -15px;
-    top: -15px;
-  }
-
   .tagline {
-    font-size: 35px;
+    font-size: 30px;
   }
 
   .tagline img {
@@ -569,27 +552,25 @@
   /* CONTACT */
 
   .contact {
-    min-height: 0;
-
     padding: 25px 0 5px;
   }
 
   .contactItem {
     justify-content: center;
-
-    font-size: 16px;
   }
 
   .contactText {
     margin: 15px 0 0;
+
     text-align: center;
-    font-size: 15px;
   }
 
-  .footerImage {
-    position: static;
+  /* COOKIE */
 
-    width: 140px;
+  .footerImage {
+    align-self: center;
+
+    width: 110px;
 
     margin: 8px auto 0;
   }
@@ -601,7 +582,7 @@
 
     padding: 10px 15px 15px;
 
-    font-size: 31px;
+    font-size: 26px;
   }
 
   .bottomMessage img {
@@ -611,13 +592,11 @@
   /* COPYRIGHT */
 
   .bottom {
-    width: calc(100% - 36px);
-
     flex-direction: column;
 
     gap: 8px;
 
-    padding: 14px 0 18px;
+    padding: 14px 18px 18px;
 
     font-size: 12px;
 
@@ -641,17 +620,13 @@
 ========================================= */
 
 @media (max-width: 400px) {
-  .logo {
-    width: 140px;
-    height: 110px;
-  }
-
+  .logo,
   .logoImage {
-    width: 140px;
+    width: 120px;
   }
 
   .tagline {
-    font-size: 35px;
+    font-size: 28px;
   }
 
   .tagline img {
