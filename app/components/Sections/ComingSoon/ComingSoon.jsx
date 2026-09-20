@@ -13,7 +13,7 @@ export default function ComingSoon() {
       {/* Logo */}
       <header className={styles.header}>
         <Image
-          src="/logo.png"
+          src="/Logo.png"
           alt="Bake It Up"
           width={320}
           height={320}

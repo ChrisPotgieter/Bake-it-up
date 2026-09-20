@@ -79,7 +79,7 @@ export default function Header({ cartCount = 0 }) {
       <div className={styles.container}>
         <Link href="/" className={styles.logo}>
           <Image
-            src="/logo.png"
+            src="/Logo.png"
             alt="Bake It Up"
             width={320}
             height={320}

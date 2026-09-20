@@ -11,7 +11,7 @@ export default function Footer() {
         {/* 1. LOGO */}
         <Link href="/" className={styles.logo}>
           <Image
-            src="/logo.png"
+            src="/Logo.png"
             alt="Bake It Up"
             width={320}
             height={320}

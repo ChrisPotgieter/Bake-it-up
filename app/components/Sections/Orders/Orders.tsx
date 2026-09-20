@@ -52,6 +52,12 @@ type CartLine = {
   image?: string;
 };
 
+type EmailAttachment = {
+  name: string;
+  data: string;
+};
+
+
 const categoryIcon = (icon: MenuCategory["icon"]) =>
   icon === "brownie" ? <BrownieIcon /> : <CookieIcon />;
 
@@ -486,6 +492,7 @@ const fileToBase64 = (file: File): Promise<string> =>
         "None",
       deliveryDate,
       deliveryTime,
+      attachments: []as EmailAttachment[],
     };
 
     if (referenceImage) {
