@@ -1252,7 +1252,7 @@ const fileToBase64 = (file: File): Promise<string> =>
               styles.emptyCart
             }
           >
-            Nothing added yet — pick
+            Nothing added yet, pick
             something above and hit
             "Add to order".
           </div>
@@ -1413,7 +1413,7 @@ const fileToBase64 = (file: File): Promise<string> =>
           >
             {hasQuoteItems
               ? "Some items need a custom quote and delivery will be confirmed after we review your order."
-              : "Delivery fee isn't included above — we'll confirm it with you once your order is reviewed."}
+              : "Delivery fee isn't included above, we'll confirm it with you once your order is reviewed."}
           </p>
         </div>
       </section>
