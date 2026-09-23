@@ -1,15 +1,18 @@
+"use client";
+
 import Image from "next/image";
 import styles from "./Hero.module.css";
 
 import Button from "../../ui/Button/Button";
 import FeatureItem from "../../FeatureItem/FeatureItem";
-
+import { useState } from "react";
 import {
   LeafIcon,
   HeartIcon,
   GiftIcon,
   ArrowRightIcon,
 } from "../../ui/Icons/Icons";
+import OrderCustomModal from "../CustomOrders/OrderCustomModal";
 
 const HERO_FEATURES = [
   { icon: <LeafIcon />, title: "Premium", subtitle: "Ingredients" },
@@ -18,6 +21,7 @@ const HERO_FEATURES = [
 ];
 
 export default function Hero() {
+      const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
   return (
     <section id="hero" className={styles.hero}>
       <div className={styles.glow}></div>
@@ -59,13 +63,13 @@ export default function Hero() {
           </p>
 
           <div className={styles.actions}>
-            <Button variant="primary" href="#bakes" icon={<ArrowRightIcon />}>
+            <Button variant="primary" href="/order" icon={<ArrowRightIcon />}>
               Shop Our Bakes
             </Button>
 
-            <Button variant="secondary" href="#custom" icon={<HeartIcon />}>
-              Custom Orders
-            </Button>
+            <Button variant="secondary" onClick={() => setIsOrderModalOpen(true)} icon={<HeartIcon />}>
+  Custom Orders
+</Button>
           </div>
         </div>
 
@@ -189,6 +193,10 @@ export default function Hero() {
 
       {/* DECORATIONS */}
       <div className={styles.leftDecoration}></div>
+             <OrderCustomModal
+              isOpen={isOrderModalOpen}
+              onClose={() => setIsOrderModalOpen(false)}
+            />
     </section>
   );
 }

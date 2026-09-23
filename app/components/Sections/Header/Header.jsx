@@ -89,22 +89,39 @@ export default function Header({ cartCount = 0 }) {
         </Link>
 
         <nav className={`${styles.nav} ${open ? styles.navOpen : ""}`}>
-          <ul className={styles.navList}>
-            {NAV_LINKS.map((item) => (
-              <li key={item.label}>
-                <Link
-                  href={item.href}
-                  className={`${styles.navLink} ${
-                    item.label === activeLabel ? styles.active : ""
-                  }`}
-                  onClick={handleNavClick(item)}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+  <div className={styles.navHeader}>
+    <span className={styles.navBrand}>Menu</span>
+    <button
+      type="button"
+      className={styles.navClose}
+      aria-label="Close menu"
+      onClick={() => setOpen(false)}
+    >
+      <CloseIcon />
+    </button>
+  </div>
+
+  <ul className={styles.navList}>
+    {NAV_LINKS.map((item) => (
+      <li key={item.label} className={styles.navItem}>
+        <Link
+          href={item.href}
+          className={`${styles.navLink} ${
+            item.label === activeLabel ? styles.active : ""
+          }`}
+          onClick={handleNavClick(item)}
+        >
+          {item.label}
+        </Link>
+      </li>
+    ))}
+  </ul>
+
+  <div className={styles.navFooter}>
+    <span className={styles.navFooterHeart}>♡</span>
+    Made with love, just for you
+  </div>
+</nav>
 
         <div className={styles.actions}>
         
