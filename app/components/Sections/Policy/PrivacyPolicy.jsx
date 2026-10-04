@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
       <Header />
       <div className={styles.container}>
         <h1>Privacy Policy</h1>
-        <p className={styles.updated}>Last updated: [insert date]</p>
+        <p className={styles.updated}>Last updated: 01/10/2026</p>
 
         <p>
           Bake It Up ("we", "us", "our") respects your privacy and is
@@ -109,11 +109,11 @@ export default function PrivacyPolicy() {
         <p>
           If you have any questions about this policy or how your
           information is handled, contact us at{" "}
-          <a href="mailto:info@blueberrygoose.co.za">
-            info@blueberrygoose.co.za
+          <a href="mailto:bakeitup.orders@gmail.com">
+            bakeitup.orders@gmail.com
           </a>{" "}
           or{" "}
-          <a href="tel:0748090774">074 809 0774</a>.
+          <a href="tel:0710406744">071 040 6744</a>.
         </p>
       </div>
     </main>

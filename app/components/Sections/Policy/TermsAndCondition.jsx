@@ -7,7 +7,7 @@ export default function TermsAndConditions() {
       <Header />
       <div className={styles.container}>
         <h1>Terms &amp; Conditions</h1>
-        <p className={styles.updated}>Last updated: [insert date]</p>
+        <p className={styles.updated}>Last updated: 01/10/2026</p>
 
         <p>
           These terms apply whenever you place an order with Bake It

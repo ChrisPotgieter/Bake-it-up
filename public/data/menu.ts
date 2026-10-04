@@ -158,6 +158,8 @@ export const MENU: MenuCategory[] = [
       { id: "brownies", label: "Brownies", image: "/brownies.png" },
       { id: "blondies", label: "Blondies", image: "/blondies.png" },
       { id: "brownie-bites", label: "Brownie Bites", image: "/brownieBites.png" },
+      { id: "blondie-bites", label: "Blondie Bites", image: "/blondieBites.png" },
+      { id: "mixed-bites", label: "Mixed Bites", image: "/Mixed.png" },
     ],
     quantityTiers: [
       {
@@ -168,6 +170,8 @@ export const MENU: MenuCategory[] = [
           brownies: { standard: 25, gourmet: 35 },
           blondies: { standard: 25, gourmet: 35 },
           "brownie-bites": { standard: 20, gourmet: 30 },
+          "blondie-bites": { standard: 20, gourmet: 30 },
+          "mixed-bites": { standard: 20, gourmet: 30 },
         },
       },
       {

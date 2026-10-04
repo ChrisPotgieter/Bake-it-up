@@ -982,8 +982,8 @@
 }
 
 .pillImage {
-  width: 18px;
-  height: 18px;
+  width: 30px;
+  height:30px;
   object-fit: contain;
   border-radius: 3px;
 }
@@ -1010,8 +1010,8 @@
 }
 
 .styleImage {
-  width: 100%;
-  height: 100%;
+  width: 40px;
+  height:40px;
   object-fit: contain;
   border-radius: 6px;
 }
@@ -1539,6 +1539,30 @@
 
 @media (max-width: 700px) {
 
+  .pillImage {
+  width: 45px;
+  height:45px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.styleIcon {
+  width: 68px;
+  height: 68px;
+
+ 
+}
+
+.styleIcon svg {
+  width: 62px;
+  height: 62px;
+}
+.styleImage {
+  width: 55px;
+  height:55px;
+  object-fit: contain;
+  border-radius: 6px;
+}
   .hero {
     min-height: 190px;
 

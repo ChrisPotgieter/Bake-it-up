@@ -615,7 +615,7 @@ const fileToBase64 = (file: File): Promise<string> =>
           {[
             {
               number: 1,
-              label: "What are you after?",
+              label: "What's your cookie mood?",
               icon: <FiUser />,
             },
             {
@@ -625,7 +625,7 @@ const fileToBase64 = (file: File): Promise<string> =>
             },
             {
               number: 3,
-              label: "Choose the style",
+              label: "Choose your flavour",
               icon: <FiEdit3 />,
             },
             {
@@ -686,7 +686,7 @@ const fileToBase64 = (file: File): Promise<string> =>
           <section className={styles.formSection}>
             <SectionHeading
               number="1"
-              title="What are you after?"
+              title="What's your cookie mood?"
             />
 
             <div className={styles.optionWrap}>
@@ -709,8 +709,8 @@ const fileToBase64 = (file: File): Promise<string> =>
         <Image
           src={item.image}
           alt={item.name}
-          width={20}
-          height={20}
+          width={30}
+          height={30}
           className={styles.pillImage}
         />
       ) : (
@@ -759,7 +759,7 @@ const fileToBase64 = (file: File): Promise<string> =>
           <section className={styles.formSection}>
             <SectionHeading
               number="3"
-              title="Choose the style"
+              title="Choose your flavour"
             />
 
             <div className={styles.styleGrid}>
@@ -799,8 +799,8 @@ const fileToBase64 = (file: File): Promise<string> =>
           <Image
             src={variant.image}
             alt={variant.label}
-            width={44}
-            height={44}
+            width={100}
+            height={100}
             className={styles.styleImage}
           />
         ) : (
