@@ -1,0 +1,987 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 0 0;
+  background: transparent;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 32%, rgba(255,249,242,.95) 0%, rgba(255,249,242,.65) 35%, transparent 65%),
+    radial-gradient(circle at 82% 28%, rgba(255,249,242,.75) 0%, transparent 52%);
+  z-index: 0;
+}
+
+.inner {
+  width: min(1480px, calc(100% - 100px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 560px 1fr;
+  align-items: start;
+  gap: 40px;
+  min-height: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.copy {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  z-index: 5;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.eyebrowText {
+  font-family: var(--font-script);
+  font-size: 55px;
+  color: var(--accent);
+  line-height: 1;
+  margin-top: 45px;
+  letter-spacing: .2px;
+}
+
+:global([data-theme="christmas"]) .eyebrowText {
+  font-size: 28px;
+  white-space: nowrap;
+}
+
+.eyebrow span {
+  font-weight: 100;
+}
+
+.lineIcon {
+  display: flex;
+  align-items: center;
+}
+
+.lineIcon img {
+  width: 50px;
+  height: auto;
+}
+
+.features {
+  position: relative;
+  z-index: 2;
+  width: min(1480px, calc(100% - 100px));
+  margin: -80px auto 0;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 34px;
+}
+
+.bottomArea {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: -56px;
+  height: 160px;
+  background-image: url("/background.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: bottom center;
+}
+
+/* ========================================= */
+/* HEADING */
+/* ========================================= */
+
+.heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: .92;
+}
+
+.headingDark {
+  font-family: var(--font-heading);
+  font-size: 80px;
+  font-weight: 500;
+  letter-spacing: -5px;
+  color: var(--primary);
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 0px;
+  margin-left: 70px;
+}
+
+.headingScript {
+  font-family: var(--font-script);
+  font-size: 75px;
+  font-weight: 400;
+  line-height: .52;
+  color: var(--accent);
+  transform: translateY(-2px);
+  margin-left: 15px;
+}
+
+.headingScriptLarge {
+  margin-top: -1px;
+  margin-left: 150px;
+  font-family: var(--font-script);
+  font-size: 90px;
+  line-height: .82;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.headingUnderline {
+  width: 230px;
+  height: 28px;
+  margin-top: 4px;
+  margin-left: 150px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='28' viewBox='0 0 230 28'%3E%3Cpath d='M5 14H95' stroke='%23B09275' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M135 14H225' stroke='%23B09275' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M115 20C115 20 105 14 105 8C105 4 111 3 115 8C119 3 125 4 125 8C125 14 115 20 115 20Z' fill='%23B09275'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.8;
+}
+
+:global([data-theme="christmas"]) .headingUnderline {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='28' viewBox='0 0 230 28'%3E%3Cpath d='M5 14H95' stroke='%238e2f45' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M135 14H225' stroke='%238e2f45' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M115 20C115 20 105 14 105 8C105 4 111 3 115 8C119 3 125 4 125 8C125 14 115 20 115 20Z' fill='%238e2f45'/%3E%3C/svg%3E");
+}
+
+.description {
+  margin-top: 32px;
+  max-width: 420px;
+  font-size: 20px;
+  line-height: 1.75;
+  font-weight: 400;
+  color: var(--secondary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 38px;
+}
+
+/* ========================================================= */
+/* RIGHT SIDE — COOKIES */
+/* ========================================================= */
+
+.visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 720px;
+  overflow: visible;
+}
+
+.cookies {
+  position: relative;
+  width: 115%;
+  max-width: 980px;
+  margin-left: -30px;
+  margin-top: 20px;
+  z-index: 10;
+  animation: floatCookies 7s ease-in-out infinite;
+}
+
+.cookiesImage {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ========================================================= */
+/* WAX SEAL */
+/* ========================================================= */
+
+.seal {
+  position: absolute;
+  right: 40px;
+  bottom: 60px;
+  width: 142px;
+  height: 142px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+  color: var(--primary);
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), transparent 35%),
+    radial-gradient(circle at 70% 70%, rgba(207,141,77,.08), transparent 50%),
+    var(--color-bg-warm);
+  border-radius: 50%;
+  border: 2px solid rgba(207,141,77,.75);
+  box-shadow:
+    0 7px 0 rgba(207,141,77,.12),
+    0 14px 25px rgba(70,35,18,.12),
+    0 22px 45px rgba(0,0,0,.08);
+  animation: floatSeal 6s ease-in-out infinite;
+}
+
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 58%, var(--color-bg-warm) 59%);
+  -webkit-mask: radial-gradient(circle, transparent 63%, #000 64%);
+  mask: radial-gradient(circle, transparent 63%, #000 64%);
+  box-shadow: 0 0 0 1px rgba(207,141,77,.35);
+  z-index: -1;
+}
+
+.seal::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 1px dashed rgba(181,111,57,.8);
+  box-shadow: inset 0 0 0 1px rgba(207,141,77,.18);
+  pointer-events: none;
+}
+
+.sealInner {
+  position: relative;
+  width: 106px;
+  height: 106px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  z-index: 2;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.sealInner span:first-child {
+  margin-top: 2px;
+  font-size: 12px;
+  letter-spacing: .16em;
+}
+
+.sealInner span:last-child {
+  font-size: 11px;
+  letter-spacing: .11em;
+}
+
+.sealInner::before,
+.sealInner::after {
+  content: "•";
+  position: absolute;
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.sealInner::before { left: 1px; top: 47%; transform: translateY(-50%); }
+.sealInner::after { right: 1px; top: 47%; transform: translateY(-50%); }
+
+.sealIcon {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0;
+  color: var(--accent);
+  filter: drop-shadow(0 1px 0 rgba(255,255,255,.4));
+}
+
+.sealRay {
+  position: absolute;
+  width: 11px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 999px;
+  opacity: .75;
+  z-index: 3;
+}
+
+.ray1 { top: -13px; left: 50%; transform: translateX(-50%) rotate(-8deg); }
+.ray2 { right: -14px; top: 38%; transform: rotate(18deg); }
+.ray3 { bottom: -13px; left: 47%; transform: rotate(8deg); }
+.ray4 { left: -14px; top: 57%; transform: rotate(-18deg); }
+.ray5 { width: 6px; top: -8px; left: 28px; transform: rotate(-35deg); }
+.ray6 { width: 6px; top: 12px; right: -7px; transform: rotate(55deg); }
+.ray7 { width: 6px; bottom: 10px; right: -6px; transform: rotate(-55deg); }
+.ray8 { width: 6px; bottom: -8px; left: 27px; transform: rotate(35deg); }
+
+/* ========================================================= */
+/* SOFT BACKGROUND BLOBS */
+/* ========================================================= */
+
+.visual::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  right: 150px;
+  top: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,247,240,.9), transparent 70%);
+  z-index: 0;
+}
+
+.visual::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  left: 40px;
+  bottom: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,247,240,.85), transparent 72%);
+  z-index: 0;
+}
+
+.leftDecoration {
+  position: absolute;
+  left: -160px;
+  bottom: -120px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,247,240,.8), transparent 75%);
+  pointer-events: none;
+}
+
+/* =========================================================
+   HAND-DRAWN DOODLES — RIGHT SIDE (inside .visual)
+   ========================================================= */
+
+.doodles {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+}
+
+.doodleSvg {
+  position: absolute;
+  color: var(--color-orange-deep);
+  overflow: visible;
+}
+
+/* Leaf artwork, shared by left + right doodles */
+.doodleLeaf {
+  position: absolute;
+  pointer-events: none;
+  opacity: .85;
+}
+
+.doodleLeaf img {
+  width: 100%;
+  height: auto;
+}
+
+.topLeaf {
+  left: 4%;
+  top: 8%;
+  width: 90px;
+  animation: floatArrow 5s ease-in-out infinite;
+}
+
+.middleHeart {
+  left: 4%;
+  top: 31%;
+  width: 58px;
+  height: 58px;
+  transform: rotate(-12deg);
+  animation: floatHeart 5s ease-in-out infinite;
+}
+
+.dottedArrow {
+  right: 0%;
+  top: 47%;
+  width: 145px;
+  height: 155px;
+  transform: rotate(-8deg);
+  animation: dottedFloat 5s ease-in-out infinite;
+}
+
+.smallHeart {
+  left: 19%;
+  bottom: 17%;
+  width: 38px;
+  height: 38px;
+  transform: rotate(10deg);
+}
+
+.doodleDot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-orange);
+  opacity: .8;
+}
+
+.dotOne { left: 24%; top: 14%; }
+.dotTwo { left: 32%; top: 18%; width: 4px; height: 4px; }
+.dotThree { right: 23%; top: 17%; width: 5px; height: 5px; }
+.dotFour { right: 6%; bottom: 29%; width: 4px; height: 4px; }
+
+/* =========================================================
+   HAND-DRAWN DOODLES — LEFT SIDE (over full .hero)
+   ========================================================= */
+
+.leftDoodles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.leftLeafTop {
+  left: -30px;
+  top: 38%;
+  width: 70px;
+  animation: floatArrow 6s ease-in-out infinite;
+}
+
+.leftSmallHeart {
+  left: 6%;
+  bottom: 14%;
+  width: 34px;
+  height: 34px;
+  color: var(--color-orange-deep);
+  transform: rotate(-10deg);
+  animation: floatHeart 5s ease-in-out infinite;
+}
+
+.leftDotOne { left: 2%; top: 22%; }
+.leftDotTwo { left: 9%; bottom: 30%; width: 5px; height: 5px; }
+
+/* ========================================================= */
+/* ANIMATIONS */
+/* ========================================================= */
+
+@keyframes floatCookies {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(.4deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes floatSeal {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-8deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes floatArrow {
+  0% { transform: translateY(0px) rotate(8deg); }
+  50% { transform: translateY(8px) rotate(4deg); }
+  100% { transform: translateY(0px) rotate(8deg); }
+}
+
+@keyframes dottedFloat {
+  0% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(7px) rotate(-4deg); }
+  100% { transform: translateY(0) rotate(-8deg); }
+}
+
+/* ========================================================= */
+/* LARGE LAPTOPS */
+/* ========================================================= */
+
+@media (max-width: 1400px) {
+  .inner {
+    width: min(1320px, calc(100% - 70px));
+    grid-template-columns: 520px 1fr;
+  }
+  .headingDark { font-size: 94px; }
+  .headingScript { font-size: 102px; }
+  .headingScriptLarge { font-size: 98px; margin-left: 118px; }
+  .cookies { max-width: 780px; margin-left: 0; }
+}
+
+/* ========================================================= */
+/* TABLETS */
+/* ========================================================= */
+
+@media (max-width: 1100px) {
+  .inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 50px;
+    min-height: auto;
+    padding: 40px 0;
+  }
+
+  .copy { max-width: 760px; margin: auto; }
+  .eyebrow { justify-content: center; }
+  .heading { align-items: center; }
+  .row { justify-content: center; margin-top: -6px; margin-left: 0; }
+  .headingScriptLarge { margin-left: 0; }
+  .headingUnderline { margin-left: auto; margin-right: auto; }
+
+  .description {
+    margin: 10px auto 0;
+    max-width: 420px;
+    font-size: 20px;
+    line-height: 1.75;
+    font-weight: 400;
+    color: var(--secondary);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 26px;
+  }
+
+  .features { justify-content: center; margin-top: 20px; }
+  .visual { height: auto; }
+  .cookies { width: min(760px, 95%); margin: 0; }
+  .seal { right: 8%; bottom: 8%; }
+
+  /* Left doodles pull into the corner instead of overlapping centered text */
+  .leftLeafTop { left: 1%; top: 4%; width: 55px; }
+  .leftSmallHeart { left: 3%; bottom: 6%; width: 28px; height: 28px; }
+  .leftDotOne { left: 2%; top: 10%; }
+  .leftDotTwo { display: none; }
+}
+
+/* ========================================================= */
+/* MOBILE — REFERENCE LAYOUT */
+/* ========================================================= */
+
+@media (max-width: 768px) {
+  .hero { padding: 18px 0 0; overflow: hidden; }
+
+  .inner {
+    width: calc(100% - 32px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .copy {
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .eyebrow {
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+
+  .eyebrowText { font-size: 25px; line-height: 1; white-space: nowrap; }
+  .lineIcon img { width: 21px; height: auto; }
+  .lineIcon { flex-shrink: 0; }
+  .eyebrow span { margin-top: 0; font-weight: normal; }
+
+  .heading { width: 100%; align-items: center; line-height: .88; }
+  .headingDark { font-size: clamp(48px, 14vw, 64px); letter-spacing: -3px; line-height: .9; }
+
+  .row { width: 100%; justify-content: center; align-items: flex-end; gap: 8px; margin: 0; }
+  .headingScript { font-size: clamp(53px, 15vw, 70px); line-height: .55; margin-left: 5px; }
+  .headingScriptLarge { font-size: clamp(55px, 16vw, 72px); line-height: .78; margin-top: 2px; margin-left: 0; }
+
+  .headingUnderline { width: 175px; height: 22px; margin: 5px auto 0; background-size: contain; }
+
+  .description { width: 100%; max-width: 350px; margin: 13px auto 0; font-size: 16px; line-height: 1.45; }
+  .description br { display: none; }
+
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .actions > * { width: 100%; }
+
+  .features {
+    width: calc(100% - 32px);
+    margin: 20px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    align-items: start;
+    justify-content: center;
+  }
+  .features > * { min-width: 0; width: 100%; }
+
+  .visual {
+    width: 100%;
+    height: auto;
+    min-height: 330px;
+    margin-top: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+  }
+
+  .cookies {
+    position: relative;
+    width: 125%;
+    max-width: none;
+    margin: 0 -12%;
+    z-index: 10;
+    animation: floatCookies 7s ease-in-out infinite;
+  }
+
+  .cookiesImage { width: 100%; height: auto; object-fit: contain; }
+
+  .seal { width: 92px; height: 92px; right: 3%; bottom: 3%; z-index: 25; }
+  .sealInner { width: 70px; height: 70px; gap: 3px; font-size: 8px; }
+  .sealInner span:first-child { font-size: 8px; }
+  .sealInner span:last-child { font-size: 7px; }
+  .sealIcon { width: 15px; height: 15px; }
+  .sealRay { transform-origin: center; }
+  .ray1 { top: -10px; }
+  .ray2 { right: -11px; }
+  .ray3 { bottom: -10px; }
+  .ray4 { left: -11px; }
+
+  /* Right doodles, scaled down */
+  .doodles { display: block; position: absolute; inset: 0; z-index: 18; pointer-events: none; }
+  .middleHeart { left: 3%; top: 32%; width: 38px; height: 38px; }
+  .topLeaf { left: 4%; top: 4%; width: 55px; }
+  .dottedArrow { right: -2%; top: 38%; width: 85px; height: 100px; }
+  .smallHeart { left: 12%; bottom: 14%; width: 28px; height: 28px; }
+  .doodleDot { width: 4px; height: 4px; }
+  .dotOne { left: 22%; top: 14%; }
+  .dotTwo { left: 32%; top: 19%; }
+  .dotThree { right: 20%; top: 15%; }
+  .dotFour { right: 5%; bottom: 26%; }
+
+  /* Left doodles hidden — too tight once content stacks and centers */
+  .leftDoodles { display: none; }
+
+  .visual::before { width: 280px; height: 280px; right: -50px; top: 30px; }
+  .visual::after { width: 220px; height: 220px; left: -70px; bottom: 20px; }
+
+  .bottomArea { height: 95px; margin-top: -35px; background-size: auto 100%; background-position: bottom center; }
+  .leftDecoration { width: 220px; height: 220px; left: -130px; bottom: -80px; }
+}
+
+/* ========================================================= */
+/* SMALL PHONES */
+/* ========================================================= */
+
+@media (max-width: 480px) {
+  .hero { padding-top: 14px; }
+  .inner { width: calc(100% - 24px); }
+
+  .eyebrow { gap: 5px; margin-bottom: 15px; }
+  .eyebrowText { margin-top: 10px; font-size: 35px; }
+  .lineIcon img { width: 45px; }
+
+  .headingDark { font-size: 49px; letter-spacing: -2.5px; }
+  .headingScript { font-size: 56px; }
+  .headingScriptLarge { font-size: 58px; margin-top: 1px; }
+  .headingUnderline { width: 155px; height: 19px; margin-top: 4px; }
+
+  .description { max-width: 310px; font-size: 15px; line-height: 1.45; margin-top: 11px; }
+  .actions { margin-top: 17px; gap: 9px; }
+  .features { width: calc(100% - 18px); margin-top: 17px; gap: 4px; }
+
+  .visual { min-height: 285px; margin-top: 0; }
+  .cookies { width: 135%; margin-left: -17.5%; margin-right: -17.5%; }
+
+  .seal { width: 82px; height: 82px; right: 1%; bottom: 2%; }
+  .sealInner { width: 62px; height: 62px; }
+  .sealInner span:first-child { font-size: 7px; }
+  .sealInner span:last-child { font-size: 6px; }
+  .sealIcon { width: 13px; height: 13px; }
+
+  .middleHeart { left: 0; top: 33%; width: 30px; height: 30px; }
+  .topLeaf { left: 3%; top: 3%; width: 45px; }
+  .dottedArrow { right: -4%; top: 38%; width: 70px; height: 85px; }
+  .smallHeart { left: 10%; bottom: 12%; width: 23px; height: 23px; }
+
+  .bottomArea { height: 75px; margin-top: -25px; }
+}
+
+/* ===================================================== */
+/* CHRISTMAS THEME: RESPONSIVE                           */
+/* ===================================================== */
+
+/* ---------- Desktop: 1101px and up (fits one screen) ---------- */
+@media (min-width: 1101px) {
+  :global([data-theme="christmas"]) .hero {
+    /* space under the header for the logo that hangs down into the hero */
+    --pad-top: 34px;
+    /* image height = window height minus header (130), top padding,
+       and the feature row + wave underneath (170) */
+    --img-h: clamp(380px, calc(100svh - 130px - var(--pad-top) - 170px), 700px);
+    padding-top: var(--pad-top);
+  }
+
+    :global([data-theme="christmas"]) .copy {
+    transform: translateY(-24px);
+  }
+
+  /* two columns, vertically centred, no fixed heights */
+  :global([data-theme="christmas"]) .inner {
+    grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 40px);
+    align-items: center;
+    min-height: 0;
+    padding: 0;
+  }
+
+    /* same side margins on every desktop width */
+  :global([data-theme="christmas"]) .inner,
+  :global([data-theme="christmas"]) .features {
+    width: min(1480px, calc(100% - clamp(100px, 14vw, 200px)));
+  }
+
+  :global([data-theme="christmas"]) .inner {
+    grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  }
+
+  /* keep the small heart clear of the feature row */
+  :global([data-theme="christmas"]) .leftSmallHeart {
+    bottom: 24%;
+  }
+
+  /* ----- text column ----- */
+  :global([data-theme="christmas"]) .eyebrow {
+    gap: clamp(8px, 1vw, 14px);
+    margin-bottom: 10px;
+  }
+  :global([data-theme="christmas"]) .eyebrowText {
+    margin-top: 0;
+    font-size: clamp(22px, min(2.2vw, 4vh), 32px);
+  }
+  :global([data-theme="christmas"]) .lineIcon img {
+    width: clamp(50px, 5vw, 80px);
+  }
+
+  :global([data-theme="christmas"]) .headingDark {
+    font-size: clamp(42px, min(5vw, 8.2vh), 76px);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  :global([data-theme="christmas"]) .row {
+    margin-left: clamp(24px, 3.5vw, 56px);
+    align-items: baseline;
+    gap: 14px;
+  }
+  :global([data-theme="christmas"]) .headingScript {
+    font-size: clamp(40px, min(4.6vw, 7.4vh), 68px);
+    line-height: 0.9;
+    margin-left: 0;
+    transform: none;
+  }
+  :global([data-theme="christmas"]) .headingScriptLarge {
+    font-size: clamp(44px, min(5.2vw, 8.4vh), 78px);
+    line-height: 0.9;
+    margin-top: -4px;
+    margin-left: clamp(24px, 3.5vw, 56px);
+  }
+  :global([data-theme="christmas"]) .headingUnderline {
+    margin-left: clamp(24px, 3.5vw, 56px);
+    margin-top: 6px;
+  }
+
+  :global([data-theme="christmas"]) .description {
+    max-width: clamp(380px, 36vw, 500px);
+    font-size: clamp(15px, min(1.3vw, 2.4vh), 19px);
+    line-height: 1.55;
+    margin-top: 14px;
+  }
+  :global([data-theme="christmas"]) .actions {
+    margin-top: 20px;
+  }
+
+  /* ----- image column: height comes from --img-h, nothing else ----- */
+  :global([data-theme="christmas"]) .visual {
+    height: auto;
+    min-height: 0;
+  }
+  :global([data-theme="christmas"]) .cookies {
+    width: 118%;
+    max-width: none;
+    margin: 0 0 0 -6%;
+  }
+  :global([data-theme="christmas"]) .cookiesImage {
+    width: 100%;
+    height: auto;
+    max-height: calc(var(--img-h) * 1.15);
+    object-fit: contain;
+    transform: scale(1.2);
+  }
+
+  /* ----- leaves ----- */
+  :global([data-theme="christmas"]) .topLeaf {
+    width: clamp(90px, 8vw, 130px);
+    left: 2%;
+    top: 4%;
+  }
+  :global([data-theme="christmas"]) .leftLeafTop {
+    width: clamp(70px, 6vw, 100px);
+    left: -20px;
+  }
+
+  /* ----- feature row + wave ----- */
+  :global([data-theme="christmas"]) .features {
+    margin-top: 20px;
+  }
+  :global([data-theme="christmas"]) .bottomArea {
+    height: 110px;
+    margin-top: -40px;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1600px) {
+  :global([data-theme="christmas"]) .cookies {
+    width: 130%;
+    margin: 0 0 0 -12%;
+  }
+  :global([data-theme="christmas"]) .cookiesImage {
+    max-height: calc(var(--img-h) * 1.45);
+    transform: scale(1.25);
+  }
+
+  /* slightly smaller side margins so the image has room to grow */
+  :global([data-theme="christmas"]) .inner,
+  :global([data-theme="christmas"]) .features {
+    width: min(1480px, calc(100% - clamp(80px, 9vw, 160px)));
+  }
+
+  /* keep the leaf from hiding behind the larger image */
+  :global([data-theme="christmas"]) .topLeaf {
+    left: 6%;
+    top: 2%;
+  }
+}
+/* ---------- Tablet: 769px to 1100px ---------- */
+@media (min-width: 769px) and (max-width: 1100px) {
+  :global([data-theme="christmas"]) .eyebrow { gap: 12px; }
+  :global([data-theme="christmas"]) .eyebrowText {
+    margin-top: 0;
+    font-size: 30px;
+  }
+  :global([data-theme="christmas"]) .lineIcon img {
+    width: clamp(55px, 9vw, 80px);
+  }
+
+  :global([data-theme="christmas"]) .headingDark {
+    font-size: clamp(52px, 9vw, 72px);
+    letter-spacing: -0.04em;
+  }
+  :global([data-theme="christmas"]) .headingScript {
+    font-size: clamp(50px, 8.5vw, 68px);
+    line-height: 1;
+    margin-left: 0;
+  }
+  :global([data-theme="christmas"]) .row {
+    align-items: baseline;
+    margin-left: 0;
+  }
+  :global([data-theme="christmas"]) .headingScriptLarge {
+    font-size: clamp(54px, 9.5vw, 76px);
+    line-height: 1.05;
+    margin-left: 0;
+  }
+
+  :global([data-theme="christmas"]) .description { max-width: 480px; }
+
+  :global([data-theme="christmas"]) .cookies {
+    width: min(860px, 105%);
+  }
+  :global([data-theme="christmas"]) .topLeaf { width: 100px; }
+  :global([data-theme="christmas"]) .leftLeafTop { width: 80px; }
+}
+
+/* ---------- Mobile: 768px and below ---------- */
+@media (max-width: 768px) {
+  :global([data-theme="christmas"]) .eyebrow { gap: 8px; }
+  :global([data-theme="christmas"]) .eyebrowText {
+    margin-top: 0;
+    font-size: clamp(20px, 6vw, 28px);
+    white-space: nowrap;
+  }
+  :global([data-theme="christmas"]) .lineIcon img {
+    width: clamp(36px, 11vw, 56px);
+  }
+
+  :global([data-theme="christmas"]) .headingDark {
+    font-size: clamp(44px, 12.5vw, 62px);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  :global([data-theme="christmas"]) .row {
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+  }
+  :global([data-theme="christmas"]) .headingScript {
+    font-size: clamp(46px, 13vw, 64px);
+    line-height: 1;
+    margin-left: 0;
+  }
+  :global([data-theme="christmas"]) .headingScriptLarge {
+    font-size: clamp(48px, 14vw, 66px);
+    line-height: 1.05;
+    margin-top: 0;
+    margin-left: 0;
+  }
+
+  :global([data-theme="christmas"]) .description {
+    max-width: 340px;
+    font-size: 16px;
+    margin-top: 14px;
+  }
+
+  :global([data-theme="christmas"]) .cookies {
+    width: 118%;
+    margin: 0 -9%;
+  }
+  :global([data-theme="christmas"]) .topLeaf {
+    width: 64px;
+    left: 3%;
+    top: 3%;
+  }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 380px) {
+  :global([data-theme="christmas"]) .eyebrowText { font-size: 19px; }
+  :global([data-theme="christmas"]) .lineIcon img { width: 32px; }
+  :global([data-theme="christmas"]) .headingDark { font-size: 42px; }
+  :global([data-theme="christmas"]) .headingScript { font-size: 44px; }
+  :global([data-theme="christmas"]) .headingScriptLarge { font-size: 46px; }
+  :global([data-theme="christmas"]) .description { font-size: 15px; }
+}
+
+
+

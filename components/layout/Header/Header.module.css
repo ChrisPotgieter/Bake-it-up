@@ -1,0 +1,356 @@
+.header {
+  position: relative;
+  background: var(--color-bg);
+  height: 130px;
+  z-index: 100;
+}
+.navHeader,
+.navFooter {
+  display: none;
+}
+.container {
+  max-width: 1450px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 60px;
+
+  display: grid;
+  grid-template-columns: 260px 1fr 120px;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  position: relative;
+  width: 300px;
+  height: 130px;
+  overflow: visible;
+}
+
+.logoImage {
+  width: 200px;
+  height: auto;
+  position: absolute;
+  left: -35px;
+  top: 10px;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLink {
+  position: relative;
+  font-family: var(--font-body), sans-serif;
+  font-style: normal;
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navLink:hover {
+  color: var(--accent);
+}
+
+.active {
+  color: var(--color-text);
+}
+
+.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -8px;
+  width: 38px;
+  height: 2px;
+  background: var(--accent)
+}
+
+.active::before {
+  content: "❤︎⁠";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -20px;
+  font-size: 16px;
+  color: var(--accent);
+}
+
+/* ---- actions / icons ---- */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.iconBtn {
+  position: relative;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-text-body);
+  border-radius: 50%;
+  padding: 8px;
+  transition: 0.3s;
+}
+
+.iconBtn:hover {
+  background: var(--accent-light);
+}
+
+.iconBtn svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.cartBadge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  background: var(--accent);
+  color: var(--color-white);
+  font-size: 0.65rem;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 999px;
+}
+
+.menuToggle {
+  display: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-text-body);
+}
+
+.menuToggle svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ---- overlay behind mobile nav ---- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 24, 16, 0.35);
+  backdrop-filter: blur(2px);
+  z-index: 40;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---- single mobile breakpoint ---- */
+
+@media (max-width: 900px) {
+  .container {
+    height: auto;
+    padding: 18px 24px;
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .logo {
+    width: 180px;
+    height: 70px;
+  }
+
+  .logoImage {
+    width: 140px;
+    left: -20px;
+    top: 4px;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;
+    width: min(84vw, 340px);
+    background: linear-gradient(180deg, var(--color-bg-panel) 0%, var(--color-bg-panel) 100%);
+    box-shadow: -16px 0 40px rgba(42, 24, 16, 0.14);
+    border-left: 1px solid rgba(63, 42, 31, 0.08);
+    border-top-left-radius: 24px;
+    border-bottom-left-radius: 24px;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 50;
+    padding: 1.5rem 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .navOpen {
+    transform: translateX(0);
+  }
+
+  /* ---- panel header ---- */
+
+.navHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(63, 42, 31, 0.1);
+}
+
+  .navBrand {
+    font-family: var(--font-body), sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent-warm);
+  }
+
+  .navClose {
+    border: none;
+    background: rgba(63, 42, 31, 0.06);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    color: var(--color-text-body);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .navClose:hover {
+    background: var(--accent-light);
+    transform: rotate(90deg);
+  }
+
+  .navClose svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  /* ---- link list ---- */
+
+  .navList {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+    flex: 1;
+  }
+
+  .navItem {
+    border-bottom: 1px solid rgba(63, 42, 31, 0.08);
+  }
+
+  .navItem:last-child {
+    border-bottom: none;
+  }
+
+  .navLink {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1.05rem 0.25rem;
+    font-size: 17px;
+    border-left: 3px solid transparent;
+    padding-left: 0.75rem;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .navLink:hover {
+    background: rgba(63, 42, 31, 0.04);
+    border-left-color: var(--accent);
+  }
+
+  .active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: rgba(63, 42, 31, 0.04);
+    font-weight: 700;
+  }
+
+  /* kill the desktop underline/heart-below treatment on mobile */
+  .active::after,
+  .active::before {
+    content: none;
+  }
+
+  /* ---- panel footer ---- */
+
+.navFooter {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-content: center;
+  padding-top: 1.25rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(63, 42, 31, 0.1);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--color-accent-warm);
+}
+
+  .navFooterHeart {
+    color: var(--accent);
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 14px 16px;
+  }
+
+  .logo {
+    width: 150px;
+  }
+
+  .logoImage {
+    width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 14px 16px;
+  }
+
+  .logo {
+    width: 150px;
+  }
+
+  .logoImage {
+    width: 120px;
+  }
+}

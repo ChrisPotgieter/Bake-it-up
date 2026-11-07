@@ -1,0 +1,29 @@
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgba(var(--color), 0.55);
+  box-shadow:
+    0 0 6px 2px rgba(var(--color), 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  animation: fall var(--duration) var(--delay) infinite linear;
+  animation-fill-mode: backwards; /* hides flakes during their delay */
+  will-change: transform;
+}
+
+@keyframes fall {
+  0%   { transform: translate(0, -50px) scale(0); }
+  2%   { transform: translate(0, -50px) scale(1); }
+  100% { transform: translate(var(--drift), 105vh) scale(0); }
+}

@@ -1,0 +1,43 @@
+.shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, var(--color-bg-top) 0%, var(--color-bg) 70%);
+  color: var(--color-text);
+}
+
+.page {
+  width: min(760px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 72px 0 96px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--color-accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.page h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 500;
+  color: var(--color-text-heading);
+}
+
+.lead {
+  max-width: 58ch;
+  margin: 12px 0 28px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 28px;
+  color: var(--color-accent-strong);
+  font-weight: 600;
+}

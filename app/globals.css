@@ -1,21 +1,124 @@
-:root {
-  --background: #fcf4eb;
-  --background-dark: #f5e8d6;
-  --primary: #533B1F;
-  --secondary: #6f5140;
-  --accent:  #B09275;
-  --accent-dark:#a8977d;
-  --accent-green:#9CAF88;
-  --accent-soft: #f6e3c8;
-  --accent-light: #f3d9b7;
-  --white: #ffffff;
+:root,
+[data-theme="bakery"] {
+  --color-bg: #fcf4eb;
+  --color-bg-top: #fff9f2;
+  --color-bg-deep: #f5e8d6;
+  --color-bg-soft: #fffaf5;
+  --color-bg-warm: #fbf2e7;
+  --color-bg-panel: #fdf6ec;
+  --color-surface: #fffdf8;
+  --color-surface-bright: #fffefa;
+  --color-surface-muted: #f7f4eb;
+  --color-tint: #f5f1e7;
+  --color-tint-strong: #f3ddbf;
+  --color-tint-green: #eef0e5;
+  --color-text: #3c2d23;
+  --color-text-strong: #34291f;
+  --color-text-heading: #533b1f;
+  --color-text-body: #3b2a1e;
+  --color-text-muted: #756955;
+  --color-text-soft: #8a7360;
+  --color-text-faint: #918776;
+  --color-accent: #b09275;
+  --color-accent-dark: #a8977d;
+  --color-accent-warm: #b98b6e;
+  --color-accent-strong: #9b5b26;
+  --color-gold: #c9a76e;
+  --color-gold-deep: #b08d55;
+  --color-orange: #dca260;
+  --color-orange-deep: #cf8d4d;
+  --color-green: #6f7c52;
+  --color-green-soft: #9caf88;
+  --color-green-mid: #8d9670;
+  --color-green-deep: #64704e;
+  --color-border: #ded6c7;
+  --color-border-strong: #c7b890;
+  --color-border-soft: #eadfd0;
+  --color-danger: #a54636;
+  --color-danger-soft: #b45e4d;
+  --color-danger-bg: #faece7;
+  --color-white: #ffffff;
+  --color-on-accent: #fffaf3;
+
+  --background: var(--color-bg);
+  --background-dark: var(--color-bg-deep);
+  --primary: var(--color-text-heading);
+  --secondary: var(--color-text-soft);
+  --accent: var(--color-accent);
+  --accent-dark: var(--color-accent-dark);
+  --accent-green: var(--color-green-soft);
+  --accent-soft: var(--color-tint-strong);
+  --accent-light: var(--color-tint);
+  --white: var(--color-white);
+
+  --font-heading: var(--font-playfair);
+  --font-script: var(--font-oatmilk);
+  --font-display: var(--font-playball);
+  --font-body: var(--font-poppins);
+
   --container: 1440px;
   --radius: 28px;
   --shadow: 0 15px 40px rgba(107, 65, 22, 0.08);
   --transition: 0.35s ease;
+}
+
+[data-theme="christmas"] {
+  --color-bg: #f3efe6;
+  --color-bg-top: #f7f3ea;
+  --color-bg-deep: #e7efe8;
+  --color-bg-soft: #fbf8f3;
+  --color-bg-warm: #f4eee4;
+  --color-bg-panel: #f8f4ee;
+  --color-surface: #fffdf9;
+  --color-surface-bright: #fffefb;
+  --color-surface-muted: #f4f7f2;
+  --color-tint: #e7f0e8;
+  --color-tint-strong: #f0d9d4;
+  --color-tint-green: #e5f0e6;
+  --color-text: #1c3328;
+  --color-text-strong: #12261c;
+  --color-text-heading: #143528;
+  --color-text-body: #1a3026;
+  --color-text-muted: #5c6b62;
+  --color-text-soft: #6e5a4c;
+  --color-text-faint: #7b7268;
+  --color-accent: #8e2f45;
+  --color-accent-dark: #732538;
+  --color-accent-warm: #a33b52;
+  --color-accent-strong: #6d2434;
+  --color-gold: #c6a15b;
+  --color-gold-deep: #9a7b3e;
+  --color-orange: #c6a15b;
+  --color-orange-deep: #8e2f45;
+  --color-green: #1f6b4a;
+  --color-green-soft: #7ea184;
+  --color-green-mid: #3d6b52;
+  --color-green-deep: #174e36;
+  --color-border: #e0d5c6;
+  --color-border-strong: #c4b49a;
+  --color-border-soft: #eadfd2;
+  --color-danger: #9b2c2c;
+  --color-danger-soft: #b42318;
+  --color-danger-bg: #f8e8e6;
+  --color-white: #ffffff;
+  --color-on-accent: #fffaf6;
+
+  --background: var(--color-bg);
+  --background-dark: var(--color-bg-deep);
+  --primary: var(--color-text-heading);
+  --secondary: var(--color-text-soft);
+  --accent: var(--color-accent);
+  --accent-dark: var(--color-accent-dark);
+  --accent-green: var(--color-green-soft);
+  --accent-soft: var(--color-tint-strong);
+  --accent-light: var(--color-tint);
+  --white: var(--color-white);
+
   --font-heading: var(--font-playfair);
-  --font-script: var(--font-oatmilk);
+  --font-script: var(--font-christmas-script);
+  --font-display: var(--font-christmas-script);
   --font-body: var(--font-poppins);
+  --shadow: 0 15px 40px rgba(20, 53, 40, 0.1);
 }
 
 * {
@@ -29,10 +132,17 @@ body {
 }
 
 body {
-  background: radial-gradient(circle at top, #fff9f2 0%, #fcf4eb 70%);
-  color: var(--primary);
+  background: radial-gradient(circle at top, var(--color-bg-top) 0%, var(--color-bg) 70%);
+  color: var(--color-text-heading);
   font-family: var(--font-body);
   overflow-x: hidden;
+}
+
+[data-theme="christmas"] body {
+  background:
+    radial-gradient(circle at 10% 0%, rgba(142, 47, 69, 0.08), transparent 28%),
+    radial-gradient(circle at 92% 8%, rgba(31, 107, 74, 0.12), transparent 32%),
+    radial-gradient(circle at top, var(--color-bg-top) 0%, var(--color-bg) 70%);
 }
 
 a {
