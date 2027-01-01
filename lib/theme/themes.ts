@@ -13,13 +13,15 @@ export const themes = {
     landingTitle4:"just for you !",
     images: {
       logo: "/Logo.png",
-      leftLeaf:"leftLeaf.png",
-      rightLeaf:"/leaf.png",
+      leftLeaf:"/leftLeaf.png",
+      rightLeaf:"/rightLeaf.png",
+      landingLeaf:"/leaf.png",
       landingImage:"/cookies.png",
       cookie1:"/chocCookie.png",
       cookie2:"/chockChipCookkieInPlate.png",
       cookie3:"/redVelvetCookies.png",
       longLeaf:"/longLeaf.png",
+      banner:"/contactBanner.png"
     },
 
   },
@@ -37,11 +39,13 @@ export const themes = {
       logo: "/christmas/christmasLogo.png", 
       leftLeaf:"/christmas/leftChristmasLeaf.png",
       rightLeaf:"/christmas/rightChristmasLeaf.png",
+      landingLeaf:"/christmas/rightChristmasLeaf.png",
       landingImage:"/christmas/christmasLanding.png",
       cookie1:"/christmas/christmasCookieLight.png",
        cookie2:"/christmas/christmasCenterCookie.png",
       cookie3:"/christmas/christmasCookieRed.png",
       longLeaf:"/christmas/christmasLongleaf.png",
+      banner:"/christmas/ChristmasChalkBanner.png"
     },
   },
 } as const;
@@ -50,7 +54,7 @@ export type ThemeId = keyof typeof themes;
 
 export const themeList = Object.values(themes);
 
-export const ACTIVE_THEME: ThemeId = "christmas";
+export const ACTIVE_THEME: ThemeId = "bakery";
 
 export function isThemeId(value: string | null | undefined): value is ThemeId {
   return value === "bakery" || value === "christmas";

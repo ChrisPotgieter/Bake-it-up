@@ -190,7 +190,7 @@ export default function Contact() {
 
             <div className={styles.chooseHeading}>
               <Image
-                src="/Christmas/ChristmasChalkBanner.png"
+                src={themes[themeId].images.banner}
                 alt="Choose your way"
                 width={600}
                 height={140}

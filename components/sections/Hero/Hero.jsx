@@ -94,7 +94,7 @@ export default function Hero() {
           <div className={styles.doodles}>
             {/* Leaf sprig — replaces the old smiley/arrow entirely */}
             <span className={`${styles.doodleLeaf} ${styles.topLeaf}`}>
-              <Image src={themes[themeId].images.rightLeaf} alt="" width={90} height={43} />
+              <Image src={themes[themeId].images.landingLeaf} alt="" width={90} height={43} />
             </span>
 
             {/* Large heart between text + cookies */}
